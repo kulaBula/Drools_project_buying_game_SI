@@ -1,0 +1,78 @@
+package org.drools.project.buying.game
+
+import org.kie.api.runtime.KieRuntime
+import java.util.ArrayList
+import javax.swing.JOptionPane;
+ 
+import javax.swing.JFrame 
+        
+global JFrame frame 
+global javax.swing.JTextArea textArea
+global JFrame frame
+
+declare Game
+    czyLubi : String
+end
+
+declare PytanieGUI
+    tresc : String
+    opcjaTak : String
+    opcjaNie : String
+    wybranaOpcja : String
+end
+
+declare KomunikatGUI
+    tytul : String
+    tresc : String
+end
+
+rule "Inicjalizacja ankiety"
+    when
+        not Game()
+    then
+        insert( new Game() );
+end
+
+rule "Zadaj pytanie o typ gry"
+    when
+        $p : Game( czyLubi == null )
+        not PytanieGUI()
+    then
+        PytanieGUI pytanie = new PytanieGUI();
+        pytanie.setTresc( "What type of game are you looking for?" );
+        pytanie.setOpcjaTak( "A strategy game" );
+        pytanie.setOpcjaNie( "A wargame" );
+        insert( pytanie );
+end
+rule "Zapisz odpowiedz uzytkownika do Game"
+    when
+        $p : Game( czyLubi == null )
+        $q : PytanieGUI( wybranaOpcja != null )
+    then
+        modify( $p ) {
+            setCzyLubi( $q.getWybranaOpcja() )
+        };
+        retract( $q );
+end
+
+rule "Konkluzja - chce strategie"
+    when
+        Game( czyLubi == "A strategy game" )
+        not KomunikatGUI()
+    then
+        KomunikatGUI kom = new KomunikatGUI();
+        kom.setTytul( "Wynik" );
+        kom.setTresc( "A strategy game" );
+        insert( kom );
+end
+
+rule "Konkluzja - chce wojenna"
+    when
+        Game( czyLubi == "A wargame" )
+        not KomunikatGUI()
+    then
+        KomunikatGUI kom = new KomunikatGUI();
+        kom.setTytul( "Wynik" );
+        kom.setTresc( "A wargame." );
+        insert( kom );
+end
