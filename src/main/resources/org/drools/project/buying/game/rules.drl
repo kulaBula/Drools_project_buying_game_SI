@@ -13,11 +13,14 @@ global JFrame frame
 declare Game
     czyLubi : String
 end
+declare Strategia
+	czyTak : String
+	theme: String
+end
 
 declare PytanieGUI
     tresc : String
-    opcjaTak : String
-    opcjaNie : String
+    opcje : java.util.List
     wybranaOpcja : String
 end
 
@@ -40,11 +43,13 @@ rule "Zadaj pytanie o typ gry"
     then
         PytanieGUI pytanie = new PytanieGUI();
         pytanie.setTresc( "What type of game are you looking for?" );
-        pytanie.setOpcjaTak( "A strategy game" );
-        pytanie.setOpcjaNie( "A wargame" );
+        java.util.List listaOpcji = new java.util.ArrayList();
+        listaOpcji.add( "A strategy game" );
+        listaOpcji.add( "A wargame" );
+        pytanie.setOpcje( listaOpcji );
         insert( pytanie );
 end
-rule "Zapisz odpowiedz uzytkownika do Game"
+rule "Odp typ gry"
     when
         $p : Game( czyLubi == null )
         $q : PytanieGUI( wybranaOpcja != null )
@@ -55,14 +60,110 @@ rule "Zapisz odpowiedz uzytkownika do Game"
         retract( $q );
 end
 
-rule "Konkluzja - chce strategie"
+rule "chce strategie"
     when
         Game( czyLubi == "A strategy game" )
         not KomunikatGUI()
     then
-        KomunikatGUI kom = new KomunikatGUI();
+        insert( new Strategia() );
+end
+rule "Strategia zapytaj czy theme ma znaczenie"
+	when 
+		$s: Strategia( czyTak == null, theme == null)
+		not PytanieGUI()
+	then
+		PytanieGUI pytanie = new PytanieGUI();
+        pytanie.setTresc( "Does theme matter to you?" );
+        java.util.List listaOpcji = new java.util.ArrayList();
+        listaOpcji.add( "Yes" );
+        listaOpcji.add( "No" );
+        pytanie.setOpcje( listaOpcji );
+        insert( pytanie );
+end 
+rule "Odp strategia czy theme ma znacznie"
+    when
+        $p : Strategia( czyTak == null, theme == null )
+        $q : PytanieGUI( wybranaOpcja != null )
+    then
+        modify( $p ) {
+            setCzyTak( $q.getWybranaOpcja() )
+        };
+        retract( $q );
+end
+rule "Strategia theme ma znaczenie"
+	when 
+		Strategia( czyTak == "Yes", theme == null)
+	then
+		PytanieGUI pytanie = new PytanieGUI();
+        pytanie.setTresc( "What's your favorite theme?" );
+        java.util.List listaOpcji = new java.util.ArrayList();
+        listaOpcji.add( "Fantasy" );
+        listaOpcji.add( "Science Fiction" );
+        listaOpcji.add( "Horror" );
+        listaOpcji.add( "City Building" );
+        pytanie.setOpcje( listaOpcji );
+        insert( pytanie );
+end
+rule "Odp jaki ulubiony theme"
+	when
+        $p : Strategia( czyTak == "Yes", theme == null )
+        $q : PytanieGUI( wybranaOpcja != null )
+    then
+        modify( $p ) {
+            setTheme( $q.getWybranaOpcja() )
+        };
+        retract( $q );
+end
+rule "Strategia theme horror"
+	when 
+		Strategia(  czyTak == "Yes", theme == "Horror")
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
         kom.setTytul( "Wynik" );
-        kom.setTresc( "A strategy game" );
+        kom.setTresc( "Horror" );
+        insert( kom );
+end
+rule "Strategia theme fantasy"
+	when 
+		Strategia( czyTak == "Yes", theme == "Fantasy")
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+        kom.setTytul( "Wynik" );
+        kom.setTresc( "Fantasy" );
+        insert( kom );
+end
+rule "Strategia theme Sci-fi"
+	when 
+		Strategia( czyTak == "Yes", theme == "Science Fiction")
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+        kom.setTytul( "Wynik" );
+        kom.setTresc( "Science Fiction" );
+        insert( kom );
+end
+rule "Strategia theme City builder"
+	when 
+		Strategia( czyTak == "Yes", theme == "City Building")
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+        kom.setTytul( "Wynik" );
+        kom.setTresc( "City Building" );
+        insert( kom );
+end
+		
+
+rule "Strategia nie ma znaczenia"
+	when 
+		Strategia( czyTak == "No", theme == null)
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+        kom.setTytul( "Wynik" );
+        kom.setTresc( "A wargame." );
         insert( kom );
 end
 

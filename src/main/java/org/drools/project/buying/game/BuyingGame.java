@@ -67,10 +67,9 @@ public class BuyingGame {
 
                 if (pytanieType.getFactClass().isInstance(fact)) {
                     String tresc = (String) pytanieType.get(fact, "tresc");
-                    String opcjaTak = (String) pytanieType.get(fact, "opcjaTak");
-                    String opcjaNie = (String) pytanieType.get(fact, "opcjaNie");
+                    java.util.List<?> opcje = (java.util.List<?>) pytanieType.get(fact, "opcje");
 
-                    String odpowiedz = showSingleChoiceDialog(frame, tresc, opcjaTak, opcjaNie);
+                    String odpowiedz = showSingleChoiceDialog(frame, tresc, opcje);
                     if (odpowiedz != null) {
                         pytanieType.set(fact, "wybranaOpcja", odpowiedz);
                         ksession.update(event.getFactHandle(), fact);
@@ -98,19 +97,20 @@ public class BuyingGame {
         }
     }
 
-    private static String showSingleChoiceDialog(JFrame frame, String question, String option1, String option2) {
+    private static String showSingleChoiceDialog(JFrame frame, String question, java.util.List<?> options) {
         JPanel panel = new JPanel(new GridLayout(0, 1, 5, 5));
         panel.add(new JLabel(question));
 
-        JRadioButton rb1 = new JRadioButton(option1, true);
-        JRadioButton rb2 = new JRadioButton(option2);
-
         ButtonGroup group = new ButtonGroup();
-        group.add(rb1);
-        group.add(rb2);
+        java.util.List<JRadioButton> buttons = new java.util.ArrayList<>();
 
-        panel.add(rb1);
-        panel.add(rb2);
+        for (int i = 0; i < options.size(); i++) {
+            String label = String.valueOf(options.get(i));
+            JRadioButton rb = new JRadioButton(label, i == 0);
+            group.add(rb);
+            buttons.add(rb);
+            panel.add(rb);
+        }
 
         int result = JOptionPane.showConfirmDialog(
             frame,
@@ -121,7 +121,11 @@ public class BuyingGame {
         );
 
         if (result == JOptionPane.OK_OPTION) {
-            return rb1.isSelected() ? option1 : option2;
+            for (JRadioButton rb : buttons) {
+                if (rb.isSelected()) {
+                    return rb.getText();
+                }
+            }
         }
         return null;
     }
