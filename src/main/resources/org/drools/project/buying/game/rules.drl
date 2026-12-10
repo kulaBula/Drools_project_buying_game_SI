@@ -10,6 +10,7 @@ global JFrame frame
 global javax.swing.JTextArea textArea
 global JFrame frame
 
+// Typu danych 
 declare Game
     czyLubi : String
 end
@@ -17,7 +18,20 @@ declare Strategia
 	czyTak : String
 	theme: String
 end
+declare NieStrategia
+	cos: String
+end
+declare GraWojenna
+	cos: String
+end
+declare ScienceFiction
+	star_wars : String
+	star_wars_pew: String
+	star_trek : String
+	
+end
 
+//Obsluga GUI
 declare PytanieGUI
     tresc : String
     opcje : java.util.List
@@ -28,7 +42,7 @@ declare KomunikatGUI
     tytul : String
     tresc : String
 end
-
+//----------------------------------------------Rulses-------------------------------------------
 rule "Inicjalizacja ankiety"
     when
         not Game()
@@ -60,6 +74,7 @@ rule "Odp typ gry"
         retract( $q );
 end
 
+//-----------------------------------------------------------Strategia--------------------------------------------------------------
 rule "chce strategie"
     when
         Game( czyLubi == "A strategy game" )
@@ -134,16 +149,7 @@ rule "Strategia theme fantasy"
         kom.setTresc( "Fantasy" );
         insert( kom );
 end
-rule "Strategia theme Sci-fi"
-	when 
-		Strategia( czyTak == "Yes", theme == "Science Fiction")
-		not KomunikatGUI()
-	then
-		KomunikatGUI kom = new KomunikatGUI();
-        kom.setTytul( "Wynik" );
-        kom.setTresc( "Science Fiction" );
-        insert( kom );
-end
+
 rule "Strategia theme City builder"
 	when 
 		Strategia( czyTak == "Yes", theme == "City Building")
@@ -154,8 +160,65 @@ rule "Strategia theme City builder"
         kom.setTresc( "City Building" );
         insert( kom );
 end
-		
 
+//--------------------------------------------------Strategia -> Science Fiction------------------------------------------------------------------------
+rule "Strategia theme Sci-fi"
+	when 
+		Strategia( czyTak == "Yes", theme == "Science Fiction")
+		not KomunikatGUI()
+	then
+		PytanieGUI pytanie = new PytanieGUI();
+        pytanie.setTresc( "Star-Wars fan?" );
+        java.util.List listaOpcji = new java.util.ArrayList();
+        listaOpcji.add( "Yes" );
+        listaOpcji.add( "No" );
+        pytanie.setOpcje( listaOpcji );
+        insert( pytanie );
+        insert( new ScienceFiction());
+end
+rule "Odp strategia scifi starwars"
+	when
+        $p : ScienceFiction( star_wars == null, star_wars_pew ==null,  star_trek == null )
+        $q : PytanieGUI( wybranaOpcja != null )
+    then
+        modify( $p ) {
+            setTheme( $q.getWybranaOpcja() )
+        };
+        retract( $q );
+end
+rule "Strategia theme sci-fi star wars fan"
+	when 
+		ScienceFiction( star_wars == "Yes", star_wars_pew == null, star_trek == null )
+	then
+		PytanieGUI pytanie = new PytanieGUI();
+        pytanie.setTresc( "Grand adventure or tactical space combat?" );
+        java.util.List listaOpcji = new java.util.ArrayList();
+        listaOpcji.add( "Adventure" );
+        listaOpcji.add( "Pew! Pew!" );
+        pytanie.setOpcje( listaOpcji );
+        insert( pytanie );
+end
+rule "Odp strategia theme sci0fi star wars pew"
+	when
+        $p : ScienceFiction( star_wars == "Yes", star_wars_pew ==null,  star_trek == null )
+        $q : PytanieGUI( wybranaOpcja != null )
+    then
+        modify( $p ) {
+            setTheme( $q.getWybranaOpcja() )
+        };
+        retract( $q );
+end
+rule"strategia theme sci fi star wars pew pew"
+	when 
+		ScienceFiction( star_wars == "Yes", star_wars_pew == "Pew! Pew!", star_trek == null)
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+        kom.setTytul( "Wynik" );
+        kom.setTresc( "Star-Wars X Wing Miniature Game );
+        insert( kom );
+end
+// -------------------------------------------------Strategia theme nie ma znaczenia---------------------------------------------------------------------
 rule "Strategia nie ma znaczenia"
 	when 
 		Strategia( czyTak == "No", theme == null)
@@ -167,6 +230,8 @@ rule "Strategia nie ma znaczenia"
         insert( kom );
 end
 
+
+//---------------------------------------------------Gra wojenna-----------------------------------------------------------------------------------
 rule "Konkluzja - chce wojenna"
     when
         Game( czyLubi == "A wargame" )
