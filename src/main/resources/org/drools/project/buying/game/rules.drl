@@ -212,7 +212,7 @@ rule "Strategia theme sci-fi star wars fan"
 end
 rule "Odp strategia scifi starwars pew pew"
 	when
-        $p : ScienceFiction( star_wars == null, star_wars_pew ==null,  star_trek == null )
+        $p : ScienceFiction( star_wars == "Yes", star_wars_pew == null, star_trek == null )
         $q : PytanieGUI( wybranaOpcja != null )
     then
         modify( $p ) {
@@ -277,7 +277,7 @@ rule "star-trek co-op pytanie"
 end
 rule "Odp star trek co-op"
 	when
-        $p : ScienceFiction( star_wars == "Yes", star_wars_pew ==null,  star_trek == "Yes", star_trek_co_op == null )
+        $p : ScienceFiction( star_wars == "No", star_wars_pew == null, star_trek == "Yes", star_trek_co_op == null )
         $q : PytanieGUI( wybranaOpcja != null )
     then
         modify( $p ) {
@@ -291,7 +291,7 @@ rule "star-trek co-op competitive"
 	then 
 		KomunikatGUI kom = new KomunikatGUI();
         kom.setTytul( "Wynik" );
-        kom.setTresc( "Star Trek: Fleet Capitans");
+        kom.setTresc( "Star Trek: Fleet Captains");
         insert( kom );
 end
 rule "star-trek co-op cooperative"
@@ -305,7 +305,7 @@ rule "star-trek co-op cooperative"
 end
 rule "battlestar galactica pytanie"
 	when 
-		ScienceFiction( star_wars == "No", star_wars_pew == null, star_trek == "No" )
+		ScienceFiction( star_wars == "No", star_wars_pew == null, star_trek == "No", battlestar_galactica == null )
 	then 
 		PytanieGUI pytanie = new PytanieGUI();
         pytanie.setTresc( "Battlestar Galactica?" );
@@ -317,7 +317,7 @@ rule "battlestar galactica pytanie"
 end
 rule "Odp battlestar galactica"
 	when
-        $p : ScienceFiction( star_wars == "Yes", star_wars_pew ==null,  star_trek == "No", battlestar_galactica == null)
+        $p : ScienceFiction( star_wars == "No", star_wars_pew == null, star_trek == "No", battlestar_galactica == null )
         $q : PytanieGUI( wybranaOpcja != null )
     then
         modify( $p ) {
@@ -337,7 +337,7 @@ end
 //Strategia->battlestar galactica no
 rule "battlestar galactica eeee pytanie"
 	when 
-		ScienceFiction( star_wars == "No", star_wars_pew == null, star_trek == "No", battlestar_galactica == "No" )
+		ScienceFiction( star_wars == "No", star_wars_pew == null, star_trek == "No", battlestar_galactica == "No", eeee == null )
 	then 
 		PytanieGUI pytanie = new PytanieGUI();
         pytanie.setTresc( "Explore, Expand, Exploit, and Exterminate?" );
@@ -349,7 +349,7 @@ rule "battlestar galactica eeee pytanie"
 end
 rule "Odp battlestar galactica eeee"
 	when
-        $p : ScienceFiction( star_wars == "Yes", star_wars_pew ==null,  star_trek == "No", battlestar_galactica == "No", eeee == null)
+        $p : ScienceFiction( star_wars == "No", star_wars_pew == null, star_trek == "No", battlestar_galactica == "No", eeee == null )
         $q : PytanieGUI( wybranaOpcja != null )
     then
         modify( $p ) {
@@ -359,7 +359,7 @@ rule "Odp battlestar galactica eeee"
 end
 rule "battlestar galactica epic pytanie"
 	when 
-		ScienceFiction( star_wars == "No", star_wars_pew == null, star_trek == "No", battlestar_galactica == "No", eeee=="Of course!")
+		ScienceFiction( star_wars == "No", star_wars_pew == null, star_trek == "No", battlestar_galactica == "No", eeee == "Of course!", epic == null )
 	then 
 		PytanieGUI pytanie = new PytanieGUI();
         pytanie.setTresc( "So, just how epic are we going?" );
@@ -412,11 +412,11 @@ rule "battlestar galactica alien_race pytanie "
 end
 rule "Odp battlestar galactica alien race"
 	when
-        $p : ScienceFiction( star_wars == "No", star_wars_pew ==null,  star_trek == "No", battlestar_galactica == "No", eeee=="That's not right!", alien_race==null)
+        $p : ScienceFiction( star_wars == "No", star_wars_pew == null, star_trek == "No", battlestar_galactica == "No", eeee == "That's not right!", alien_race == null )
         $q : PytanieGUI( wybranaOpcja != null )
     then
         modify( $p ) {
-            setEpic( $q.getWybranaOpcja() )
+            setAlien_race( $q.getWybranaOpcja() )
         };
         retract( $q );
 end
@@ -446,7 +446,7 @@ rule "Odp battlestar galactica battle in"
 end
 rule "battlestar galactica battle in space "
 	when 
-		ScienceFiction( battlestar_galactica == "No", eeee=="That's not right!", alien_race == "That sounds fun", battle_in == "In space" )
+		ScienceFiction( battlestar_galactica == "No", eeee == "That's not right!", alien_race == "That sounds fun", battle_in == "In Space" )
 	then 
 		KomunikatGUI kom = new KomunikatGUI();
         kom.setTytul( "Wynik" );
@@ -455,7 +455,7 @@ rule "battlestar galactica battle in space "
 end
 rule "battlestar galactica battle for galactic center "
 	when 
-		ScienceFiction( battlestar_galactica == "No", eeee=="That's not right!", alien_race == "That sounds fun", battle_in == "For the Galactic Center" )
+		ScienceFiction( battlestar_galactica == "No", eeee == "That's not right!", alien_race == "That sounds fun", battle_in == "For The Galactic Center" )
 	then 
 		KomunikatGUI kom = new KomunikatGUI();
         kom.setTytul( "Wynik" );
@@ -468,7 +468,7 @@ rule "battlestar galactica battle for earth "
 	then 
 		KomunikatGUI kom = new KomunikatGUI();
         kom.setTytul( "Wynik" );
-        kom.setTresc( "Conquest or Planet Earth");
+        kom.setTresc( "Conquest of Planet Earth");
         insert( kom );
 end
 //Strategia->battlestar galactica alien race "Maybe not"
@@ -486,17 +486,17 @@ rule "battlestar galactica card_game pytanie "
 end
 rule "Odp battlestar galactica card_game"
 	when
-        $p : ScienceFiction( battlestar_galactica == "No", eeee=="That's not right", alien_race=="Maybe not", card_game==null)
+        $p : ScienceFiction( battlestar_galactica == "No", eeee == "That's not right!", alien_race == "Maybe not", card_game == null )
         $q : PytanieGUI( wybranaOpcja != null )
     then
         modify( $p ) {
-            setEpic( $q.getWybranaOpcja() )
+            setCard_game( $q.getWybranaOpcja() )
         };
         retract( $q );
 end
 rule "battlestar galactica card_game works deck pytanie"
 	when 
-		ScienceFiction( battlestar_galactica == "No", eeee=="That's not right!", alien_race=="Maybe not", card_game =="Sure that works" )
+		ScienceFiction( battlestar_galactica == "No", eeee == "That's not right!", alien_race == "Maybe not", card_game == "Sure, that works", deck == null )
 	then 
 		PytanieGUI pytanie = new PytanieGUI();
         pytanie.setTresc( "A Deck Builder?" );
@@ -508,7 +508,7 @@ rule "battlestar galactica card_game works deck pytanie"
 end
 rule "Odp battlestar galactica deck"
 	when
-        $p : ScienceFiction( battlestar_galactica == "No", eeee=="That's not right", alien_race=="Maybe not", card_game=="Sure that works", deck==null)
+        $p : ScienceFiction( battlestar_galactica == "No", eeee == "That's not right!", alien_race == "Maybe not", card_game == "Sure, that works", deck == null )
         $q : PytanieGUI( wybranaOpcja != null )
     then
         modify( $p ) {
@@ -518,7 +518,7 @@ rule "Odp battlestar galactica deck"
 end
 rule "battlestar galactica card_game works deck yes"
 	when 
-		ScienceFiction( battlestar_galactica == "No", eeee=="That's not right!", alien_race=="Maybe not", card_game =="Sure that works", deck == "Yes" )
+		ScienceFiction( battlestar_galactica == "No", eeee == "That's not right!", alien_race == "Maybe not", card_game == "Sure, that works", deck == "Yes" )
 	then 
 		KomunikatGUI kom = new KomunikatGUI();
         kom.setTytul( "Wynik" );
@@ -527,7 +527,7 @@ rule "battlestar galactica card_game works deck yes"
 end
 rule "battlestar galactica card_game works deck no"
 	when 
-		ScienceFiction( battlestar_galactica == "No", eeee=="That's not right!", alien_race=="Maybe not", card_game =="Sure that works", deck=="No" )
+		ScienceFiction( battlestar_galactica == "No", eeee == "That's not right!", alien_race == "Maybe not", card_game == "Sure, that works", deck == "No", living_card_game == null )
 	then 
 		PytanieGUI pytanie = new PytanieGUI();
         pytanie.setTresc( "A Living Card Game?" );
@@ -539,7 +539,7 @@ rule "battlestar galactica card_game works deck no"
 end
 rule "Odp battlestar galactica living_card_game"
 	when
-        $p : ScienceFiction( battlestar_galactica == "No", eeee=="That's not right", alien_race=="Maybe not", card_game=="Sure that works", deck=="No", living_card_game==null)
+        $p : ScienceFiction( battlestar_galactica == "No", eeee == "That's not right!", alien_race == "Maybe not", card_game == "Sure, that works", deck == "No", living_card_game == null )
         $q : PytanieGUI( wybranaOpcja != null )
     then
         modify( $p ) {
@@ -549,7 +549,7 @@ rule "Odp battlestar galactica living_card_game"
 end
 rule "battlestar galactica card_game works deck living card game yes"
 	when 
-		ScienceFiction( battlestar_galactica == "No", eeee=="That's not right!", alien_race=="Maybe not", card_game =="Sure that works", deck == "No", living_card_game == "Yes")
+		ScienceFiction( battlestar_galactica == "No", eeee == "That's not right!", alien_race == "Maybe not", card_game == "Sure, that works", deck == "No", living_card_game == "Yes")
 	then 
 		KomunikatGUI kom = new KomunikatGUI();
         kom.setTytul( "Wynik" );
@@ -558,7 +558,7 @@ rule "battlestar galactica card_game works deck living card game yes"
 end
 rule "battlestar galactica card_game works deck living card game no"
 	when 
-		ScienceFiction( battlestar_galactica == "No", eeee=="That's not right!", alien_race=="Maybe not", card_game =="Sure that works", deck == "No", living_card_game == "No" )
+		ScienceFiction( battlestar_galactica == "No", eeee == "That's not right!", alien_race == "Maybe not", card_game == "Sure, that works", deck == "No", living_card_game == "No" )
 	then 
 		KomunikatGUI kom = new KomunikatGUI();
         kom.setTytul( "Wynik" );
@@ -583,7 +583,7 @@ rule "battlestar galactica card_game bords "
 end
 rule "Odp battlestar galactica what_i_will_be"
 	when
-        $p : ScienceFiction( battlestar_galactica == "No", eeee=="That's not right", alien_race=="Maybe not", card_game=="I like my boards", what_i_will_be == null)
+        $p : ScienceFiction( battlestar_galactica == "No", eeee == "That's not right!", alien_race == "Maybe not", card_game == "I like my boards", what_i_will_be == null )
         $q : PytanieGUI( wybranaOpcja != null )
     then
         modify( $p ) {
@@ -611,19 +611,19 @@ rule "battlestar galactica card_game works what i will be galactic corporation"
 end
 rule "battlestar galactica space_crew pytanie "
 	when 
-		ScienceFiction( battlestar_galactica == "No", eeee=="That's not right!", alien_race=="Maybe not", card_game =="I like my boards" , what_i_will_be == "Space Crew on a Mission")
+		ScienceFiction( battlestar_galactica == "No", eeee == "That's not right!", alien_race == "Maybe not", card_game == "I like my boards", what_i_will_be == "Space Crew on a Mission", space_crew == null )
 	then 
 		PytanieGUI pytanie = new PytanieGUI();
         pytanie.setTresc( "How will you succeed?" );
         java.util.List listaOpcji = new java.util.ArrayList();
-        listaOpcji.add( "Teamwork and high-speed planing" );
+        listaOpcji.add( "Teamwork and high-speed planning" );
         listaOpcji.add( "Teamwork and dexterity" );
         pytanie.setOpcje( listaOpcji );
         insert( pytanie );
 end
 rule "Odp battlestar galactica space crew"
 	when
-        $p : ScienceFiction( battlestar_galactica == "No", eeee=="That's not right", alien_race=="Maybe not", card_game=="I like my boards", what_i_will_be == "Space Crew on a Mission", space_crew == null)
+        $p : ScienceFiction( battlestar_galactica == "No", eeee == "That's not right!", alien_race == "Maybe not", card_game == "I like my boards", what_i_will_be == "Space Crew on a Mission", space_crew == null )
         $q : PytanieGUI( wybranaOpcja != null )
     then
         modify( $p ) {
@@ -633,7 +633,7 @@ rule "Odp battlestar galactica space crew"
 end
 rule "battlestar galactica space_crew highspeed"
 	when 
-		ScienceFiction( alien_race=="Maybe not", card_game =="I like my boards", what_i_will_be == "Athlete", what_i_will_be =="Space Crew on a Mission", space_crew =="Teamwork and high-speed palaning" )
+		ScienceFiction( battlestar_galactica == "No", eeee == "That's not right!", alien_race == "Maybe not", card_game == "I like my boards", what_i_will_be == "Space Crew on a Mission", space_crew == "Teamwork and high-speed planning" )
 	then 
 		KomunikatGUI kom = new KomunikatGUI();
         kom.setTytul( "Wynik" );
@@ -642,7 +642,7 @@ rule "battlestar galactica space_crew highspeed"
 end
 rule "battlestar galactica space_crew dexterity"
 	when 
-		ScienceFiction( alien_race=="Maybe not", card_game =="I like my boards", what_i_will_be == "Athlete", what_i_will_be =="Space Crew on a Mission", space_crew =="Teamwork and dexterity" )
+		ScienceFiction( battlestar_galactica == "No", eeee == "That's not right!", alien_race == "Maybe not", card_game == "I like my boards", what_i_will_be == "Space Crew on a Mission", space_crew == "Teamwork and dexterity" )
 	then 
 		KomunikatGUI kom = new KomunikatGUI();
         kom.setTytul( "Wynik" );
@@ -652,7 +652,7 @@ end
 //Merchant
 rule "battlestar galactica merchant pytanie "
 	when 
-		ScienceFiction( battlestar_galactica == "No", eeee=="That's not right!", alien_race=="Maybe not", card_game =="I like my boards" , what_i_will_be == "Merchant")
+		ScienceFiction( battlestar_galactica == "No", eeee == "That's not right!", alien_race == "Maybe not", card_game == "I like my boards", what_i_will_be == "Merchant", merchant == null )
 	then 
 		PytanieGUI pytanie = new PytanieGUI();
         pytanie.setTresc( "Seriously?" );
@@ -664,7 +664,7 @@ rule "battlestar galactica merchant pytanie "
 end
 rule "Odp battlestar galactica merchant"
 	when
-        $p : ScienceFiction( battlestar_galactica == "No", eeee=="That's not right", alien_race=="Maybe not", card_game=="I like my boards", what_i_will_be == "Merchant", merchant == null)
+        $p : ScienceFiction( battlestar_galactica == "No", eeee == "That's not right!", alien_race == "Maybe not", card_game == "I like my boards", what_i_will_be == "Merchant", merchant == null )
         $q : PytanieGUI( wybranaOpcja != null )
     then
         modify( $p ) {
@@ -674,7 +674,7 @@ rule "Odp battlestar galactica merchant"
 end
 rule "battlestar galactica merchant business"
 	when 
-		ScienceFiction( alien_race=="Maybe not", card_game =="I like my boards", what_i_will_be == "Athlete", what_i_will_be =="Merchant", space_crew =="It's a serious business" )
+		ScienceFiction( battlestar_galactica == "No", eeee == "That's not right!", alien_race == "Maybe not", card_game == "I like my boards", what_i_will_be == "Merchant", merchant == "It's a serious business" )
 	then 
 		KomunikatGUI kom = new KomunikatGUI();
         kom.setTytul( "Wynik" );
@@ -683,7 +683,7 @@ rule "battlestar galactica merchant business"
 end
 rule "battlestar galactica merchant giggle"
 	when 
-		ScienceFiction( alien_race=="Maybe not", card_game =="I like my boards", what_i_will_be == "Athlete", what_i_will_be =="Merchant", space_crew =="Nah, we just want a giggle" )
+		ScienceFiction( battlestar_galactica == "No", eeee == "That's not right!", alien_race == "Maybe not", card_game == "I like my boards", what_i_will_be == "Merchant", merchant == "Nah, we just want a giggle" )
 	then 
 		KomunikatGUI kom = new KomunikatGUI();
         kom.setTytul( "Wynik" );
