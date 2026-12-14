@@ -18,6 +18,11 @@ declare Strategia
 	czyTak : String
 	theme: String
 end
+declare CityBuilding
+	tile_placement : String
+	elections : String
+	approach : String
+end
 declare NieStrategia
 	cos: String
 end
@@ -161,15 +166,122 @@ rule "Strategia theme fantasy"
         insert( kom );
 end
 
+//-----------------------------------------------------------Strategia-> City Building -----------------------------------------------------------
 rule "Strategia theme City builder"
 	when 
 		Strategia( czyTak == "Yes", theme == "City Building")
+		not CityBuilding()
+	then
+		insert( new CityBuilding() );
+end
+rule "City Building pytanie o tile placement"
+	when
+		CityBuilding( tile_placement == null )
+		not PytanieGUI()
+	then
+		PytanieGUI pytanie = new PytanieGUI();
+		pytanie.setTresc( "Do you enjoy tile placement?" );
+		java.util.List listaOpcji = new java.util.ArrayList();
+		listaOpcji.add( "Yes" );
+		listaOpcji.add( "No" );
+		pytanie.setOpcje( listaOpcji );
+		insert( pytanie );
+end
+rule "Odp City Building tile placement"
+	when
+		$p : CityBuilding( tile_placement == null )
+		$q : PytanieGUI( wybranaOpcja != null )
+	then
+		modify( $p ) {
+			setTile_placement( $q.getWybranaOpcja() )
+		};
+		retract( $q );
+end
+rule "City Building pytanie o elections"
+	when
+		CityBuilding( tile_placement == "Yes", elections == null )
+		not PytanieGUI()
+	then
+		PytanieGUI pytanie = new PytanieGUI();
+		pytanie.setTresc( "Are you willing to deal with elections?" );
+		java.util.List listaOpcji = new java.util.ArrayList();
+		listaOpcji.add( "It's the democratic way" );
+		listaOpcji.add( "Nope. I just want to build" );
+		pytanie.setOpcje( listaOpcji );
+		insert( pytanie );
+end
+rule "Odp City Building elections"
+	when
+		$p : CityBuilding( tile_placement == "Yes", elections == null )
+		$q : PytanieGUI( wybranaOpcja != null )
+	then
+		modify( $p ) {
+			setElections( $q.getWybranaOpcja() )
+		};
+		retract( $q );
+end
+rule "City Building rekomendacja Urban Sprawl"
+	when
+		CityBuilding( tile_placement == "Yes", elections == "It's the democratic way" )
 		not KomunikatGUI()
 	then
 		KomunikatGUI kom = new KomunikatGUI();
-        kom.setTytul( "Wynik" );
-        kom.setTresc( "City Building" );
-        insert( kom );
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "Urban Sprawl" );
+		insert( kom );
+end
+rule "City Building rekomendacja Suburbia"
+	when
+		CityBuilding( tile_placement == "Yes", elections == "Nope. I just want to build" )
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "Suburbia" );
+		insert( kom );
+end
+rule "City Building pytanie o podejscie do miasta"
+	when
+		CityBuilding( tile_placement == "No", approach == null )
+		not PytanieGUI()
+	then
+		PytanieGUI pytanie = new PytanieGUI();
+		pytanie.setTresc( "Starting from scratch, or urban renewal?" );
+		java.util.List listaOpcji = new java.util.ArrayList();
+		listaOpcji.add( "Let's build it up!" );
+		listaOpcji.add( "Let's clean the streets!" );
+		pytanie.setOpcje( listaOpcji );
+		insert( pytanie );
+end
+rule "Odp City Building podejscie do miasta"
+	when
+		$p : CityBuilding( tile_placement == "No", approach == null )
+		$q : PytanieGUI( wybranaOpcja != null )
+	then
+		modify( $p ) {
+			setApproach( $q.getWybranaOpcja() )
+		};
+		retract( $q );
+end
+rule "City Building rekomendacja Urbanization"
+	when
+		CityBuilding( tile_placement == "No", approach == "Let's build it up!" )
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "Urbanization" );
+		insert( kom );
+end
+rule "City Building rekomendacja Urbania"
+	when
+		CityBuilding( tile_placement == "No", approach == "Let's clean the streets!" )
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "Urbania" );
+		insert( kom );
 end
 
 //--------------------------------------------------Strategia -> Science Fiction------------------------------------------------------------------------
