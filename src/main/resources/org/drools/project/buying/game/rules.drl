@@ -28,7 +28,18 @@ declare ScienceFiction
 	star_wars : String
 	star_wars_pew: String
 	star_trek : String
-	
+	star_trek_co_op: String
+	battlestar_galactica: String
+	eeee: String
+	epic: String
+	alien_race: String
+	battle_in: String
+	card_game: String
+	deck: String
+	living_card_game: String
+	what_i_will_be:String
+	space_crew: String
+	merchant: String
 end
 
 //Obsluga GUI
@@ -182,10 +193,11 @@ rule "Odp strategia scifi starwars"
         $q : PytanieGUI( wybranaOpcja != null )
     then
         modify( $p ) {
-            setTheme( $q.getWybranaOpcja() )
+            setStar_wars( $q.getWybranaOpcja() )
         };
         retract( $q );
 end
+//Strategia->star wars
 rule "Strategia theme sci-fi star wars fan"
 	when 
 		ScienceFiction( star_wars == "Yes", star_wars_pew == null, star_trek == null )
@@ -193,18 +205,18 @@ rule "Strategia theme sci-fi star wars fan"
 		PytanieGUI pytanie = new PytanieGUI();
         pytanie.setTresc( "Grand adventure or tactical space combat?" );
         java.util.List listaOpcji = new java.util.ArrayList();
-        listaOpcji.add( "Adventure" );
+        listaOpcji.add( "Adventure" ); 
         listaOpcji.add( "Pew! Pew!" );
         pytanie.setOpcje( listaOpcji );
         insert( pytanie );
 end
-rule "Odp strategia theme sci0fi star wars pew"
+rule "Odp strategia scifi starwars pew pew"
 	when
-        $p : ScienceFiction( star_wars == "Yes", star_wars_pew ==null,  star_trek == null )
+        $p : ScienceFiction( star_wars == null, star_wars_pew ==null,  star_trek == null )
         $q : PytanieGUI( wybranaOpcja != null )
     then
         modify( $p ) {
-            setTheme( $q.getWybranaOpcja() )
+            setStar_wars_pew( $q.getWybranaOpcja() )
         };
         retract( $q );
 end
@@ -215,7 +227,467 @@ rule"strategia theme sci fi star wars pew pew"
 	then
 		KomunikatGUI kom = new KomunikatGUI();
         kom.setTytul( "Wynik" );
-        kom.setTresc( "Star-Wars X Wing Miniature Game );
+        kom.setTresc( "Star-Wars X Wing Miniature Game");
+        insert( kom );
+end
+rule"strategia theme sci fi star wars adventure"
+	when 
+		ScienceFiction( star_wars == "Yes", star_wars_pew == "Adventure", star_trek == null)
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+        kom.setTytul( "Wynik" );
+        kom.setTresc( "Star-Wars Living Card Game");
+        insert( kom );
+end
+//Strategia-> Star Trek
+rule "Strategia theme scie-fi star-trek pytanie"
+	when 
+		ScienceFiction( star_wars == "No", star_wars_pew == null, star_trek == null )
+	then 
+		PytanieGUI pytanie = new PytanieGUI();
+        pytanie.setTresc( "Star-trek then?" );
+        java.util.List listaOpcji = new java.util.ArrayList();
+        listaOpcji.add( "Yes" );
+        listaOpcji.add( "No" );
+        pytanie.setOpcje( listaOpcji );
+        insert( pytanie );
+end
+rule "Odp strategia theme sci-fi star-trek"
+	when
+        $p : ScienceFiction( star_wars == "No", star_wars_pew ==null,  star_trek == null )
+        $q : PytanieGUI( wybranaOpcja != null )
+    then
+        modify( $p ) {
+            setStar_trek( $q.getWybranaOpcja() )
+        };
+        retract( $q );
+end
+rule "star-trek co-op pytanie"
+	when 
+		ScienceFiction( star_wars == "No", star_wars_pew == null, star_trek == "Yes", star_trek_co_op == null )
+	then 
+		PytanieGUI pytanie = new PytanieGUI();
+        pytanie.setTresc( "One-on-one or working together?" );
+        java.util.List listaOpcji = new java.util.ArrayList();
+        listaOpcji.add( "Cooperative" );
+        listaOpcji.add( "Competitive" );
+        pytanie.setOpcje( listaOpcji );
+        insert( pytanie );
+end
+rule "Odp star trek co-op"
+	when
+        $p : ScienceFiction( star_wars == "Yes", star_wars_pew ==null,  star_trek == "Yes", star_trek_co_op == null )
+        $q : PytanieGUI( wybranaOpcja != null )
+    then
+        modify( $p ) {
+            setStar_trek_co_op( $q.getWybranaOpcja() )
+        };
+        retract( $q );
+end
+rule "star-trek co-op competitive"
+	when 
+		ScienceFiction( star_wars == "No", star_wars_pew == null, star_trek == "Yes", star_trek_co_op == "Competitive" )
+	then 
+		KomunikatGUI kom = new KomunikatGUI();
+        kom.setTytul( "Wynik" );
+        kom.setTresc( "Star Trek: Fleet Capitans");
+        insert( kom );
+end
+rule "star-trek co-op cooperative"
+	when 
+		ScienceFiction( star_wars == "No", star_wars_pew == null, star_trek == "Yes", star_trek_co_op == "Cooperative" )
+	then 
+		KomunikatGUI kom = new KomunikatGUI();
+        kom.setTytul( "Wynik" );
+        kom.setTresc( "Star Trek Expeditions");
+        insert( kom );
+end
+rule "battlestar galactica pytanie"
+	when 
+		ScienceFiction( star_wars == "No", star_wars_pew == null, star_trek == "No" )
+	then 
+		PytanieGUI pytanie = new PytanieGUI();
+        pytanie.setTresc( "Battlestar Galactica?" );
+        java.util.List listaOpcji = new java.util.ArrayList();
+        listaOpcji.add( "Yes" );
+        listaOpcji.add( "No" );
+        pytanie.setOpcje( listaOpcji );
+        insert( pytanie );
+end
+rule "Odp battlestar galactica"
+	when
+        $p : ScienceFiction( star_wars == "Yes", star_wars_pew ==null,  star_trek == "No", battlestar_galactica == null)
+        $q : PytanieGUI( wybranaOpcja != null )
+    then
+        modify( $p ) {
+            setBattlestar_galactica( $q.getWybranaOpcja() )
+        };
+        retract( $q );
+end
+rule "battlestar galactica yes"
+	when 
+		ScienceFiction( star_wars == "No", star_wars_pew == null, star_trek == "No", battlestar_galactica == "Yes" )
+	then 
+		KomunikatGUI kom = new KomunikatGUI();
+        kom.setTytul( "Wynik" );
+        kom.setTresc( "Battlestar Galactica: the Board Game");
+        insert( kom );
+end
+//Strategia->battlestar galactica no
+rule "battlestar galactica eeee pytanie"
+	when 
+		ScienceFiction( star_wars == "No", star_wars_pew == null, star_trek == "No", battlestar_galactica == "No" )
+	then 
+		PytanieGUI pytanie = new PytanieGUI();
+        pytanie.setTresc( "Explore, Expand, Exploit, and Exterminate?" );
+        java.util.List listaOpcji = new java.util.ArrayList();
+        listaOpcji.add( "Of course!" );
+        listaOpcji.add( "That's not right!" );
+        pytanie.setOpcje( listaOpcji );
+        insert( pytanie );
+end
+rule "Odp battlestar galactica eeee"
+	when
+        $p : ScienceFiction( star_wars == "Yes", star_wars_pew ==null,  star_trek == "No", battlestar_galactica == "No", eeee == null)
+        $q : PytanieGUI( wybranaOpcja != null )
+    then
+        modify( $p ) {
+            setEeee( $q.getWybranaOpcja() )
+        };
+        retract( $q );
+end
+rule "battlestar galactica epic pytanie"
+	when 
+		ScienceFiction( star_wars == "No", star_wars_pew == null, star_trek == "No", battlestar_galactica == "No", eeee=="Of course!")
+	then 
+		PytanieGUI pytanie = new PytanieGUI();
+        pytanie.setTresc( "So, just how epic are we going?" );
+        java.util.List listaOpcji = new java.util.ArrayList();
+        listaOpcji.add( "We've got all day" );
+        listaOpcji.add( "It's a work night..." );
+        pytanie.setOpcje( listaOpcji );
+        insert( pytanie );
+end
+rule "Odp battlestar galactica epic"
+	when
+        $p : ScienceFiction( star_wars == "No", star_wars_pew ==null,  star_trek == "No", battlestar_galactica == "No", eeee=="Of course!", epic == null)
+        $q : PytanieGUI( wybranaOpcja != null )
+    then
+        modify( $p ) {
+            setEpic( $q.getWybranaOpcja() )
+        };
+        retract( $q );
+end
+rule "battlestar galactica epic all day "
+	when 
+		ScienceFiction( star_wars == "No", star_wars_pew == null, star_trek == "No", battlestar_galactica == "No", eeee=="Of course!", epic == "We've got all day" )
+	then 
+		KomunikatGUI kom = new KomunikatGUI();
+        kom.setTytul( "Wynik" );
+        kom.setTresc( "Twilight Imperium: 3rd Edition");
+        insert( kom );
+end
+rule "battlestar galactica epic work night "
+	when 
+		ScienceFiction( star_wars == "No", star_wars_pew == null, star_trek == "No", battlestar_galactica == "No", eeee=="Of course!", epic == "It's a work night..." )
+	then 
+		KomunikatGUI kom = new KomunikatGUI();
+        kom.setTytul( "Wynik" );
+        kom.setTresc( "Eclipse");
+        insert( kom );
+end
+// Strategia->battlestar galactica eeee=="That's not right!" czyli w dół drzewka strategia
+rule "battlestar galactica alien_race pytanie "
+	when 
+		ScienceFiction( star_wars == "No", star_trek == "No", battlestar_galactica == "No", eeee=="That's not right!", alien_race==null )
+	then 
+		PytanieGUI pytanie = new PytanieGUI();
+        pytanie.setTresc( "How about being an alien race?" );
+        java.util.List listaOpcji = new java.util.ArrayList();
+        listaOpcji.add( "Maybe not" );
+        listaOpcji.add( "That sounds fun" );
+        pytanie.setOpcje( listaOpcji );
+        insert( pytanie );
+end
+rule "Odp battlestar galactica alien race"
+	when
+        $p : ScienceFiction( star_wars == "No", star_wars_pew ==null,  star_trek == "No", battlestar_galactica == "No", eeee=="That's not right!", alien_race==null)
+        $q : PytanieGUI( wybranaOpcja != null )
+    then
+        modify( $p ) {
+            setEpic( $q.getWybranaOpcja() )
+        };
+        retract( $q );
+end
+//Strategia->battlestar galactica alien race "That sounds fun"
+rule "battlestar galactica battle_in pytanie "
+	when 
+		ScienceFiction( star_wars == "No", star_trek == "No", battlestar_galactica == "No", eeee=="That's not right!", alien_race=="That sounds fun", battle_in == null )
+	then 
+		PytanieGUI pytanie = new PytanieGUI();
+        pytanie.setTresc( "Doing battle...?" );
+        java.util.List listaOpcji = new java.util.ArrayList();
+        listaOpcji.add( "In Space" );
+        listaOpcji.add( "For The Galactic Center" );
+        listaOpcji.add( "For Earth!");
+        pytanie.setOpcje( listaOpcji );
+        insert( pytanie );
+end
+rule "Odp battlestar galactica battle in"
+	when
+        $p : ScienceFiction( star_wars == "No",  star_trek == "No", battlestar_galactica == "No", eeee=="That's not right!", alien_race=="That sounds fun", battle_in == null)
+        $q : PytanieGUI( wybranaOpcja != null )
+    then
+        modify( $p ) {
+            setBattle_in( $q.getWybranaOpcja() )
+        };
+        retract( $q );
+end
+rule "battlestar galactica battle in space "
+	when 
+		ScienceFiction( battlestar_galactica == "No", eeee=="That's not right!", alien_race == "That sounds fun", battle_in == "In space" )
+	then 
+		KomunikatGUI kom = new KomunikatGUI();
+        kom.setTytul( "Wynik" );
+        kom.setTresc( "Cosmic Encounter");
+        insert( kom );
+end
+rule "battlestar galactica battle for galactic center "
+	when 
+		ScienceFiction( battlestar_galactica == "No", eeee=="That's not right!", alien_race == "That sounds fun", battle_in == "For the Galactic Center" )
+	then 
+		KomunikatGUI kom = new KomunikatGUI();
+        kom.setTytul( "Wynik" );
+        kom.setTresc( "Rex: Final Days of an Empire");
+        insert( kom );
+end
+rule "battlestar galactica battle for earth "
+	when 
+		ScienceFiction( battlestar_galactica == "No", eeee=="That's not right!", alien_race == "That sounds fun", battle_in == "For Earth!" )
+	then 
+		KomunikatGUI kom = new KomunikatGUI();
+        kom.setTytul( "Wynik" );
+        kom.setTresc( "Conquest or Planet Earth");
+        insert( kom );
+end
+//Strategia->battlestar galactica alien race "Maybe not"
+rule "battlestar galactica card_game pytanie "
+	when 
+		ScienceFiction( battlestar_galactica == "No", eeee=="That's not right!", alien_race=="Maybe not", card_game ==null )
+	then 
+		PytanieGUI pytanie = new PytanieGUI();
+        pytanie.setTresc( "How about a card game?" );
+        java.util.List listaOpcji = new java.util.ArrayList();
+        listaOpcji.add( "Sure, that works" );
+        listaOpcji.add( "I like my boards" );
+        pytanie.setOpcje( listaOpcji );
+        insert( pytanie );
+end
+rule "Odp battlestar galactica card_game"
+	when
+        $p : ScienceFiction( battlestar_galactica == "No", eeee=="That's not right", alien_race=="Maybe not", card_game==null)
+        $q : PytanieGUI( wybranaOpcja != null )
+    then
+        modify( $p ) {
+            setEpic( $q.getWybranaOpcja() )
+        };
+        retract( $q );
+end
+rule "battlestar galactica card_game works deck pytanie"
+	when 
+		ScienceFiction( battlestar_galactica == "No", eeee=="That's not right!", alien_race=="Maybe not", card_game =="Sure that works" )
+	then 
+		PytanieGUI pytanie = new PytanieGUI();
+        pytanie.setTresc( "A Deck Builder?" );
+        java.util.List listaOpcji = new java.util.ArrayList();
+        listaOpcji.add( "Yes" );
+        listaOpcji.add( "No" );
+        pytanie.setOpcje( listaOpcji );
+        insert( pytanie );
+end
+rule "Odp battlestar galactica deck"
+	when
+        $p : ScienceFiction( battlestar_galactica == "No", eeee=="That's not right", alien_race=="Maybe not", card_game=="Sure that works", deck==null)
+        $q : PytanieGUI( wybranaOpcja != null )
+    then
+        modify( $p ) {
+            setDeck( $q.getWybranaOpcja() )
+        };
+        retract( $q );
+end
+rule "battlestar galactica card_game works deck yes"
+	when 
+		ScienceFiction( battlestar_galactica == "No", eeee=="That's not right!", alien_race=="Maybe not", card_game =="Sure that works", deck == "Yes" )
+	then 
+		KomunikatGUI kom = new KomunikatGUI();
+        kom.setTytul( "Wynik" );
+        kom.setTresc( "Core Worlds");
+        insert( kom );
+end
+rule "battlestar galactica card_game works deck no"
+	when 
+		ScienceFiction( battlestar_galactica == "No", eeee=="That's not right!", alien_race=="Maybe not", card_game =="Sure that works", deck=="No" )
+	then 
+		PytanieGUI pytanie = new PytanieGUI();
+        pytanie.setTresc( "A Living Card Game?" );
+        java.util.List listaOpcji = new java.util.ArrayList();
+        listaOpcji.add( "Yes" );
+        listaOpcji.add( "No" );
+        pytanie.setOpcje( listaOpcji );
+        insert( pytanie );
+end
+rule "Odp battlestar galactica living_card_game"
+	when
+        $p : ScienceFiction( battlestar_galactica == "No", eeee=="That's not right", alien_race=="Maybe not", card_game=="Sure that works", deck=="No", living_card_game==null)
+        $q : PytanieGUI( wybranaOpcja != null )
+    then
+        modify( $p ) {
+            setLiving_card_game( $q.getWybranaOpcja() )
+        };
+        retract( $q );
+end
+rule "battlestar galactica card_game works deck living card game yes"
+	when 
+		ScienceFiction( battlestar_galactica == "No", eeee=="That's not right!", alien_race=="Maybe not", card_game =="Sure that works", deck == "No", living_card_game == "Yes")
+	then 
+		KomunikatGUI kom = new KomunikatGUI();
+        kom.setTytul( "Wynik" );
+        kom.setTresc( "Android Netrunner");
+        insert( kom );
+end
+rule "battlestar galactica card_game works deck living card game no"
+	when 
+		ScienceFiction( battlestar_galactica == "No", eeee=="That's not right!", alien_race=="Maybe not", card_game =="Sure that works", deck == "No", living_card_game == "No" )
+	then 
+		KomunikatGUI kom = new KomunikatGUI();
+        kom.setTytul( "Wynik" );
+        kom.setTresc( "Race for the galaxy");
+        insert( kom );
+end
+
+//Strategia->battlestar galactica->alien_race maybe not-> card game boards
+rule "battlestar galactica card_game bords "
+	when 
+		ScienceFiction( battlestar_galactica == "No", eeee=="That's not right!", alien_race=="Maybe not", card_game =="I like my boards" , what_i_will_be == null)
+	then 
+		PytanieGUI pytanie = new PytanieGUI();
+        pytanie.setTresc( "If not an alien i will be..." );
+        java.util.List listaOpcji = new java.util.ArrayList();
+        listaOpcji.add( "Athlete" );
+        listaOpcji.add( "Galactic Corporation" );
+        listaOpcji.add( "Space Crew on a Mission" ); //TU PYTANIE
+        listaOpcji.add( "Merchant" ); //TU PYTANIE
+        pytanie.setOpcje( listaOpcji );
+        insert( pytanie );
+end
+rule "Odp battlestar galactica what_i_will_be"
+	when
+        $p : ScienceFiction( battlestar_galactica == "No", eeee=="That's not right", alien_race=="Maybe not", card_game=="I like my boards", what_i_will_be == null)
+        $q : PytanieGUI( wybranaOpcja != null )
+    then
+        modify( $p ) {
+            setWhat_i_will_be( $q.getWybranaOpcja() )
+        };
+        retract( $q );
+end
+rule "battlestar galactica card_game works deck what i will be athlere"
+	when 
+		ScienceFiction( battlestar_galactica == "No", eeee=="That's not right!", alien_race=="Maybe not", card_game =="I like my boards", what_i_will_be == "Athlete" )
+	then 
+		KomunikatGUI kom = new KomunikatGUI();
+        kom.setTytul( "Wynik" );
+        kom.setTresc( "Dreadball: The Futuristic Sport Game");
+        insert( kom );
+end
+rule "battlestar galactica card_game works what i will be galactic corporation"
+	when 
+		ScienceFiction( battlestar_galactica == "No", eeee=="That's not right!", alien_race=="Maybe not", card_game =="I like my boards", what_i_will_be == "Galactic Corporation" )
+	then 
+		KomunikatGUI kom = new KomunikatGUI();
+        kom.setTytul( "Wynik" );
+        kom.setTresc( "Phantom League");
+        insert( kom );
+end
+rule "battlestar galactica space_crew pytanie "
+	when 
+		ScienceFiction( battlestar_galactica == "No", eeee=="That's not right!", alien_race=="Maybe not", card_game =="I like my boards" , what_i_will_be == "Space Crew on a Mission")
+	then 
+		PytanieGUI pytanie = new PytanieGUI();
+        pytanie.setTresc( "How will you succeed?" );
+        java.util.List listaOpcji = new java.util.ArrayList();
+        listaOpcji.add( "Teamwork and high-speed planing" );
+        listaOpcji.add( "Teamwork and dexterity" );
+        pytanie.setOpcje( listaOpcji );
+        insert( pytanie );
+end
+rule "Odp battlestar galactica space crew"
+	when
+        $p : ScienceFiction( battlestar_galactica == "No", eeee=="That's not right", alien_race=="Maybe not", card_game=="I like my boards", what_i_will_be == "Space Crew on a Mission", space_crew == null)
+        $q : PytanieGUI( wybranaOpcja != null )
+    then
+        modify( $p ) {
+            setSpace_crew( $q.getWybranaOpcja() )
+        };
+        retract( $q );
+end
+rule "battlestar galactica space_crew highspeed"
+	when 
+		ScienceFiction( alien_race=="Maybe not", card_game =="I like my boards", what_i_will_be == "Athlete", what_i_will_be =="Space Crew on a Mission", space_crew =="Teamwork and high-speed palaning" )
+	then 
+		KomunikatGUI kom = new KomunikatGUI();
+        kom.setTytul( "Wynik" );
+        kom.setTresc( "Space Alert");
+        insert( kom );
+end
+rule "battlestar galactica space_crew dexterity"
+	when 
+		ScienceFiction( alien_race=="Maybe not", card_game =="I like my boards", what_i_will_be == "Athlete", what_i_will_be =="Space Crew on a Mission", space_crew =="Teamwork and dexterity" )
+	then 
+		KomunikatGUI kom = new KomunikatGUI();
+        kom.setTytul( "Wynik" );
+        kom.setTresc( "Space Cadets");
+        insert( kom );
+end
+//Merchant
+rule "battlestar galactica merchant pytanie "
+	when 
+		ScienceFiction( battlestar_galactica == "No", eeee=="That's not right!", alien_race=="Maybe not", card_game =="I like my boards" , what_i_will_be == "Merchant")
+	then 
+		PytanieGUI pytanie = new PytanieGUI();
+        pytanie.setTresc( "Seriously?" );
+        java.util.List listaOpcji = new java.util.ArrayList();
+        listaOpcji.add( "It's a serious business" );
+        listaOpcji.add( "Nah, we just want a giggle" );
+        pytanie.setOpcje( listaOpcji );
+        insert( pytanie );
+end
+rule "Odp battlestar galactica merchant"
+	when
+        $p : ScienceFiction( battlestar_galactica == "No", eeee=="That's not right", alien_race=="Maybe not", card_game=="I like my boards", what_i_will_be == "Merchant", merchant == null)
+        $q : PytanieGUI( wybranaOpcja != null )
+    then
+        modify( $p ) {
+            setMerchant( $q.getWybranaOpcja() )
+        };
+        retract( $q );
+end
+rule "battlestar galactica merchant business"
+	when 
+		ScienceFiction( alien_race=="Maybe not", card_game =="I like my boards", what_i_will_be == "Athlete", what_i_will_be =="Merchant", space_crew =="It's a serious business" )
+	then 
+		KomunikatGUI kom = new KomunikatGUI();
+        kom.setTytul( "Wynik" );
+        kom.setTresc( "Merchant of Venus");
+        insert( kom );
+end
+rule "battlestar galactica merchant giggle"
+	when 
+		ScienceFiction( alien_race=="Maybe not", card_game =="I like my boards", what_i_will_be == "Athlete", what_i_will_be =="Merchant", space_crew =="Nah, we just want a giggle" )
+	then 
+		KomunikatGUI kom = new KomunikatGUI();
+        kom.setTytul( "Wynik" );
+        kom.setTresc( "Galaxy Trucker");
         insert( kom );
 end
 // -------------------------------------------------Strategia theme nie ma znaczenia---------------------------------------------------------------------
