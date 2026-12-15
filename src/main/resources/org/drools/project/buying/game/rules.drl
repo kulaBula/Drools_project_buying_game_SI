@@ -60,7 +60,20 @@ declare NieStrategia
 	cos: String
 end
 declare GraWojenna
-	cos: String
+	player_count : String
+	solo_style : String
+	experience : String
+	risk_fan : String
+	history_or_fantasy : String
+	roman_legions : String
+	nineteenth_century : String
+	world_war_ii : String
+	combat_style : String
+	modern_warfare : String
+	real_wars : String
+	war_setting : String
+	alt_history_scale : String
+	science_fiction_style : String
 end
 declare ScienceFiction
 	star_wars : String
@@ -1830,11 +1843,458 @@ end
 rule "Konkluzja - chce wojenna"
     when
         Game( czyLubi == "A wargame" )
-        not KomunikatGUI()
+        not GraWojenna()
     then
-        KomunikatGUI kom = new KomunikatGUI();
-        kom.setTytul( "Wynik" );
-        kom.setTresc( "A wargame." );
-        insert( kom );
+        insert( new GraWojenna() );
+end
+rule "Gra wojenna pytanie o liczbe graczy"
+	when
+		GraWojenna( player_count == null )
+		not PytanieGUI()
+	then
+		PytanieGUI pytanie = new PytanieGUI();
+		pytanie.setTresc( "For how many players?" );
+		java.util.List listaOpcji = new java.util.ArrayList();
+		listaOpcji.add( "2 or more" );
+		listaOpcji.add( "Just me" );
+		pytanie.setOpcje( listaOpcji );
+		insert( pytanie );
+end
+rule "Odp Gra wojenna liczba graczy"
+	when
+		$p : GraWojenna( player_count == null )
+		$q : PytanieGUI( wybranaOpcja != null )
+	then
+		modify( $p ) {
+			setPlayer_count( $q.getWybranaOpcja() )
+		};
+		retract( $q );
+end
+rule "Gra wojenna pytanie o styl solo"
+	when
+		GraWojenna( player_count == "Just me", solo_style == null )
+		not PytanieGUI()
+	then
+		PytanieGUI pytanie = new PytanieGUI();
+		pytanie.setTresc( "What kind of solo wargame are you looking for?" ); //PYTANIE DOPISANE PRZEZ NAS - BRAK NA DIAGRAMIE!
+		java.util.List listaOpcji = new java.util.ArrayList();
+		listaOpcji.add( "Historic Battles" );
+		listaOpcji.add( "Modern Air Support" );
+		listaOpcji.add( "Science Fiction" );
+		pytanie.setOpcje( listaOpcji );
+		insert( pytanie );
+end
+rule "Odp Gra wojenna styl solo"
+	when
+		$p : GraWojenna( player_count == "Just me", solo_style == null )
+		$q : PytanieGUI( wybranaOpcja != null )
+	then
+		modify( $p ) {
+			setSolo_style( $q.getWybranaOpcja() )
+		};
+		retract( $q );
+end
+rule "Gra wojenna rekomendacja Field Commander Series"
+	when
+		GraWojenna( player_count == "Just me", solo_style == "Historic Battles" )
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "Field Commander Series" );
+		insert( kom );
+end
+rule "Gra wojenna rekomendacja Thunderbolt Apache Leader"
+	when
+		GraWojenna( player_count == "Just me", solo_style == "Modern Air Support" )
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "Thunderbolt: Apache Leader" );
+		insert( kom );
+end
+rule "Gra wojenna rekomendacja Space Infantry"
+	when
+		GraWojenna( player_count == "Just me", solo_style == "Science Fiction" )
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "Space Infantry" );
+		insert( kom );
+end
+rule "Gra wojenna pytanie o doswiadczenie"
+	when
+		GraWojenna( player_count == "2 or more", experience == null )
+		not PytanieGUI()
+	then
+		PytanieGUI pytanie = new PytanieGUI();
+		pytanie.setTresc( "Do you have any wargaming experience?" );
+		java.util.List listaOpcji = new java.util.ArrayList();
+		listaOpcji.add( "It's new to me" );
+		listaOpcji.add( "Yes" );
+		pytanie.setOpcje( listaOpcji );
+		insert( pytanie );
+end
+rule "Odp Gra wojenna doswiadczenie"
+	when
+		$p : GraWojenna( player_count == "2 or more", experience == null )
+		$q : PytanieGUI( wybranaOpcja != null )
+	then
+		modify( $p ) {
+			setExperience( $q.getWybranaOpcja() )
+		};
+		retract( $q );
+end
+rule "Gra wojenna pytanie o Risk"
+	when
+		GraWojenna( player_count == "2 or more", experience == "It's new to me", risk_fan == null )
+		not PytanieGUI()
+	then
+		PytanieGUI pytanie = new PytanieGUI();
+		pytanie.setTresc( "Are you a fan of Risk?" );
+		java.util.List listaOpcji = new java.util.ArrayList();
+		listaOpcji.add( "Yes" );
+		listaOpcji.add( "No" );
+		pytanie.setOpcje( listaOpcji );
+		insert( pytanie );
+end
+rule "Odp Gra wojenna Risk"
+	when
+		$p : GraWojenna( player_count == "2 or more", experience == "It's new to me", risk_fan == null )
+		$q : PytanieGUI( wybranaOpcja != null )
+	then
+		modify( $p ) {
+			setRisk_fan( $q.getWybranaOpcja() )
+		};
+		retract( $q );
+end
+rule "Gra wojenna rekomendacja Risk Legacy"
+	when
+		GraWojenna( player_count == "2 or more", experience == "It's new to me", risk_fan == "Yes" )
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "Risk: Legacy" );
+		insert( kom );
+end
+rule "Gra wojenna pytanie historia czy fantasy"
+	when
+		GraWojenna( player_count == "2 or more", experience == "It's new to me", risk_fan == "No", history_or_fantasy == null )
+		not PytanieGUI()
+	then
+		PytanieGUI pytanie = new PytanieGUI();
+		pytanie.setTresc( "World history, or high fantasy?" );
+		java.util.List listaOpcji = new java.util.ArrayList();
+		listaOpcji.add( "History" );
+		listaOpcji.add( "Fantasy" );
+		pytanie.setOpcje( listaOpcji );
+		insert( pytanie );
+end
+rule "Odp Gra wojenna historia czy fantasy"
+	when
+		$p : GraWojenna( player_count == "2 or more", experience == "It's new to me", risk_fan == "No", history_or_fantasy == null )
+		$q : PytanieGUI( wybranaOpcja != null )
+	then
+		modify( $p ) {
+			setHistory_or_fantasy( $q.getWybranaOpcja() )
+		};
+		retract( $q );
+end
+rule "Gra wojenna rekomendacja Memoir 44"
+	when
+		GraWojenna( player_count == "2 or more", experience == "It's new to me", risk_fan == "No", history_or_fantasy == "History" )
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "Memoir '44" );
+		insert( kom );
+end
+rule "Gra wojenna rekomendacja Battles of Westeros"
+	when
+		GraWojenna( player_count == "2 or more", experience == "It's new to me", risk_fan == "No", history_or_fantasy == "Fantasy" )
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "Battles of Westeros" );
+		insert( kom );
+end
+rule "Gra wojenna pytanie o dowodzenie legionami"
+	when
+		GraWojenna( player_count == "2 or more", experience == "Yes", roman_legions == null )
+		not PytanieGUI()
+	then
+		PytanieGUI pytanie = new PytanieGUI();
+		pytanie.setTresc( "Want to command Roman legions?" );
+		java.util.List listaOpcji = new java.util.ArrayList();
+		listaOpcji.add( "Yes" );
+		listaOpcji.add( "No" );
+		pytanie.setOpcje( listaOpcji );
+		insert( pytanie );
+end
+rule "Odp Gra wojenna dowodzenie legionami"
+	when
+		$p : GraWojenna( player_count == "2 or more", experience == "Yes", roman_legions == null )
+		$q : PytanieGUI( wybranaOpcja != null )
+	then
+		modify( $p ) {
+			setRoman_legions( $q.getWybranaOpcja() )
+		};
+		retract( $q );
+end
+rule "Gra wojenna rekomendacja Commands and Colors Ancients"
+	when
+		GraWojenna( player_count == "2 or more", experience == "Yes", roman_legions == "Yes" )
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "Commands & Colors: Ancients" );
+		insert( kom );
+end
+rule "Gra wojenna pytanie o linie bitewne XIX wieku"
+	when
+		GraWojenna( player_count == "2 or more", experience == "Yes", roman_legions == "No", nineteenth_century == null )
+		not PytanieGUI()
+	then
+		PytanieGUI pytanie = new PytanieGUI();
+		pytanie.setTresc( "Lead 19th Century battle lines?" );
+		java.util.List listaOpcji = new java.util.ArrayList();
+		listaOpcji.add( "Yes" );
+		listaOpcji.add( "No" );
+		pytanie.setOpcje( listaOpcji );
+		insert( pytanie );
+end
+rule "Odp Gra wojenna linie bitewne XIX wieku"
+	when
+		$p : GraWojenna( player_count == "2 or more", experience == "Yes", roman_legions == "No", nineteenth_century == null )
+		$q : PytanieGUI( wybranaOpcja != null )
+	then
+		modify( $p ) {
+			setNineteenth_century( $q.getWybranaOpcja() )
+		};
+		retract( $q );
+end
+rule "Gra wojenna rekomendacja 1812"
+	when
+		GraWojenna( player_count == "2 or more", experience == "Yes", roman_legions == "No", nineteenth_century == "Yes" )
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "1812: The Invasion of Canada" );
+		insert( kom );
+end
+rule "Gra wojenna pytanie o druga wojne swiatowa"
+	when
+		GraWojenna( player_count == "2 or more", experience == "Yes", roman_legions == "No", nineteenth_century == "No", world_war_ii == null )
+		not PytanieGUI()
+	then
+		PytanieGUI pytanie = new PytanieGUI();
+		pytanie.setTresc( "How about World War II?" );
+		java.util.List listaOpcji = new java.util.ArrayList();
+		listaOpcji.add( "Yes" );
+		listaOpcji.add( "No" );
+		pytanie.setOpcje( listaOpcji );
+		insert( pytanie );
+end
+rule "Odp Gra wojenna druga wojna swiatowa"
+	when
+		$p : GraWojenna( player_count == "2 or more", experience == "Yes", roman_legions == "No", nineteenth_century == "No", world_war_ii == null )
+		$q : PytanieGUI( wybranaOpcja != null )
+	then
+		modify( $p ) {
+			setWorld_war_ii( $q.getWybranaOpcja() )
+		};
+		retract( $q );
+end
+rule "Gra wojenna pytanie o styl walki"
+	when
+		GraWojenna( player_count == "2 or more", experience == "Yes", roman_legions == "No", nineteenth_century == "No", world_war_ii == "Yes", combat_style == null )
+		not PytanieGUI()
+	then
+		PytanieGUI pytanie = new PytanieGUI();
+		pytanie.setTresc( "Card- or dice-driven combat?" );
+		java.util.List listaOpcji = new java.util.ArrayList();
+		listaOpcji.add( "roll roll roll" );
+		listaOpcji.add( "shuffle shuffle" );
+		pytanie.setOpcje( listaOpcji );
+		insert( pytanie );
+end
+rule "Odp Gra wojenna styl walki"
+	when
+		$p : GraWojenna( player_count == "2 or more", experience == "Yes", roman_legions == "No", nineteenth_century == "No", world_war_ii == "Yes", combat_style == null )
+		$q : PytanieGUI( wybranaOpcja != null )
+	then
+		modify( $p ) {
+			setCombat_style( $q.getWybranaOpcja() )
+		};
+		retract( $q );
+end
+rule "Gra wojenna rekomendacja Tide of Iron"
+	when
+		GraWojenna( player_count == "2 or more", experience == "Yes", roman_legions == "No", nineteenth_century == "No", world_war_ii == "Yes", combat_style == "roll roll roll" )
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "Tide of Iron" );
+		insert( kom );
+end
+rule "Gra wojenna rekomendacja Combat Commander"
+	when
+		GraWojenna( player_count == "2 or more", experience == "Yes", roman_legions == "No", nineteenth_century == "No", world_war_ii == "Yes", combat_style == "shuffle shuffle" )
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "Combat Commander Series" );
+		insert( kom );
+end
+rule "Gra wojenna pytanie o nowoczesna wojne"
+	when
+		GraWojenna( player_count == "2 or more", experience == "Yes", roman_legions == "No", nineteenth_century == "No", world_war_ii == "No", modern_warfare == null )
+		not PytanieGUI()
+	then
+		PytanieGUI pytanie = new PytanieGUI();
+		pytanie.setTresc( "Modern Warfare, then?" );
+		java.util.List listaOpcji = new java.util.ArrayList();
+		listaOpcji.add( "Yes, I like the immediacy" );
+		listaOpcji.add( "No, I'm tired of real wars" );
+		pytanie.setOpcje( listaOpcji );
+		insert( pytanie );
+end
+rule "Odp Gra wojenna nowoczesna wojna"
+	when
+		$p : GraWojenna( player_count == "2 or more", experience == "Yes", roman_legions == "No", nineteenth_century == "No", world_war_ii == "No", modern_warfare == null )
+		$q : PytanieGUI( wybranaOpcja != null )
+	then
+		modify( $p ) {
+			setModern_warfare( $q.getWybranaOpcja() )
+		};
+		retract( $q );
+end
+rule "Gra wojenna rekomendacja Labyrinth"
+	when
+		GraWojenna( player_count == "2 or more", experience == "Yes", roman_legions == "No", nineteenth_century == "No", world_war_ii == "No", modern_warfare == "Yes, I like the immediacy" )
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "Labyrinth: The War on Terror" );
+		insert( kom );
+end
+rule "Gra wojenna pytanie o alternatywna historie lub science fiction"
+	when
+		GraWojenna( player_count == "2 or more", experience == "Yes", roman_legions == "No", nineteenth_century == "No", world_war_ii == "No", modern_warfare == "No, I'm tired of real wars", war_setting == null )
+		not PytanieGUI()
+	then
+		PytanieGUI pytanie = new PytanieGUI();
+		pytanie.setTresc( "Science Fiction or alternate history?" );
+		java.util.List listaOpcji = new java.util.ArrayList();
+		listaOpcji.add( "Alt-History" );
+		listaOpcji.add( "Science Fiction" );
+		pytanie.setOpcje( listaOpcji );
+		insert( pytanie );
+end
+rule "Odp Gra wojenna alternatywna historia lub science fiction"
+	when
+		$p : GraWojenna( player_count == "2 or more", experience == "Yes", roman_legions == "No", nineteenth_century == "No", world_war_ii == "No", modern_warfare == "No, I'm tired of real wars", war_setting == null )
+		$q : PytanieGUI( wybranaOpcja != null )
+	then
+		modify( $p ) {
+			setWar_setting( $q.getWybranaOpcja() )
+		};
+		retract( $q );
+end
+rule "Gra wojenna pytanie o skale alternatywnej historii"
+	when
+		GraWojenna( player_count == "2 or more", experience == "Yes", roman_legions == "No", nineteenth_century == "No", world_war_ii == "No", modern_warfare == "No, I'm tired of real wars", war_setting == "Alt-History", alt_history_scale == null )
+		not PytanieGUI()
+	then
+		PytanieGUI pytanie = new PytanieGUI();
+		pytanie.setTresc( "Tactical miniatures, or large-scale strategy?" );
+		java.util.List listaOpcji = new java.util.ArrayList();
+		listaOpcji.add( "Strategic" );
+		listaOpcji.add( "Tactical" );
+		pytanie.setOpcje( listaOpcji );
+		insert( pytanie );
+end
+rule "Odp Gra wojenna skala alternatywnej historii"
+	when
+		$p : GraWojenna( player_count == "2 or more", experience == "Yes", roman_legions == "No", nineteenth_century == "No", world_war_ii == "No", modern_warfare == "No, I'm tired of real wars", war_setting == "Alt-History", alt_history_scale == null )
+		$q : PytanieGUI( wybranaOpcja != null )
+	then
+		modify( $p ) {
+			setAlt_history_scale( $q.getWybranaOpcja() )
+		};
+		retract( $q );
+end
+rule "Gra wojenna rekomendacja Fortress America"
+	when
+		GraWojenna( player_count == "2 or more", experience == "Yes", roman_legions == "No", nineteenth_century == "No", world_war_ii == "No", modern_warfare == "No, I'm tired of real wars", war_setting == "Alt-History", alt_history_scale == "Strategic" )
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "Fortress America" );
+		insert( kom );
+end
+rule "Gra wojenna rekomendacja Dust Tactics"
+	when
+		GraWojenna( player_count == "2 or more", experience == "Yes", roman_legions == "No", nineteenth_century == "No", world_war_ii == "No", modern_warfare == "No, I'm tired of real wars", war_setting == "Alt-History", alt_history_scale == "Tactical" )
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "Dust Tactics" );
+		insert( kom );
+end
+rule "Gra wojenna pytanie o science fiction"
+	when
+		GraWojenna( player_count == "2 or more", experience == "Yes", roman_legions == "No", nineteenth_century == "No", world_war_ii == "No", modern_warfare == "No, I'm tired of real wars", war_setting == "Science Fiction", science_fiction_style == null )
+		not PytanieGUI()
+	then
+		PytanieGUI pytanie = new PytanieGUI();
+		pytanie.setTresc( "Space ships or giant robots?" );
+		java.util.List listaOpcji = new java.util.ArrayList();
+		listaOpcji.add( "Ships!" );
+		listaOpcji.add( "Mechs!" );
+		pytanie.setOpcje( listaOpcji );
+		insert( pytanie );
+end
+rule "Odp Gra wojenna science fiction"
+	when
+		$p : GraWojenna( player_count == "2 or more", experience == "Yes", roman_legions == "No", nineteenth_century == "No", world_war_ii == "No", modern_warfare == "No, I'm tired of real wars", war_setting == "Science Fiction", science_fiction_style == null )
+		$q : PytanieGUI( wybranaOpcja != null )
+	then
+		modify( $p ) {
+			setScience_fiction_style( $q.getWybranaOpcja() )
+		};
+		retract( $q );
+end
+rule "Gra wojenna rekomendacja Battleship Galaxies"
+	when
+		GraWojenna( player_count == "2 or more", experience == "Yes", roman_legions == "No", nineteenth_century == "No", world_war_ii == "No", modern_warfare == "No, I'm tired of real wars", war_setting == "Science Fiction", science_fiction_style == "Ships!" )
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "Battleship Galaxies" );
+		insert( kom );
+end
+rule "Gra wojenna rekomendacja Battletech"
+	when
+		GraWojenna( player_count == "2 or more", experience == "Yes", roman_legions == "No", nineteenth_century == "No", world_war_ii == "No", modern_warfare == "No, I'm tired of real wars", war_setting == "Science Fiction", science_fiction_style == "Mechs!" )
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "Battletech" );
+		insert( kom );
 end
 
