@@ -23,6 +23,15 @@ declare CityBuilding
 	elections : String
 	approach : String
 end
+declare Horror
+	monster : String
+	zombie_game_type : String
+	board_game_preference : String
+	play_as_zombies : String
+	cthulhu_preference : String
+	cthulhu_game_preference : String
+	classic_movie_preference : String
+end
 declare NieStrategia
 	cos: String
 end
@@ -148,12 +157,9 @@ end
 rule "Strategia theme horror"
 	when 
 		Strategia(  czyTak == "Yes", theme == "Horror")
-		not KomunikatGUI()
+		not Horror()
 	then
-		KomunikatGUI kom = new KomunikatGUI();
-        kom.setTytul( "Wynik" );
-        kom.setTresc( "Horror" );
-        insert( kom );
+		insert( new Horror() );
 end
 rule "Strategia theme fantasy"
 	when 
@@ -802,6 +808,263 @@ rule "battlestar galactica merchant giggle"
         kom.setTresc( "Galaxy Trucker");
         insert( kom );
 end
+
+//------------------------------------------------Strategia Horror -------------------------------------------------
+
+rule "Horror pytanie o ulubionego potwora"
+	when
+		Horror( monster == null )
+		not PytanieGUI()
+	then
+		PytanieGUI pytanie = new PytanieGUI();
+		pytanie.setTresc( "What's your favorite monster?" );
+		java.util.List listaOpcji = new java.util.ArrayList();
+		listaOpcji.add( "Zombies" );
+		listaOpcji.add( "Cthulhu" );
+		listaOpcji.add( "Classic Movie Monsters" );
+		pytanie.setOpcje( listaOpcji );
+		insert( pytanie );
+end
+rule "Odp Horror ulubiony potwor"
+	when
+		$p : Horror( monster == null )
+		$q : PytanieGUI( wybranaOpcja != null )
+	then
+		modify( $p ) {
+			setMonster( $q.getWybranaOpcja() )
+		};
+		retract( $q );
+end
+rule "Horror pytanie Zombies planszowa czy karciana"
+	when
+		Horror( monster == "Zombies", zombie_game_type == null )
+		not PytanieGUI()
+	then
+		PytanieGUI pytanie = new PytanieGUI();
+		pytanie.setTresc( "Boards or Cards?" );
+		java.util.List listaOpcji = new java.util.ArrayList();
+		listaOpcji.add( "Board Game" );
+		listaOpcji.add( "Card Game" );
+		pytanie.setOpcje( listaOpcji );
+		insert( pytanie );
+end
+rule "Odp Horror Zombies planszowa czy karciana"
+	when
+		$p : Horror( monster == "Zombies", zombie_game_type == null )
+		$q : PytanieGUI( wybranaOpcja != null )
+	then
+		modify( $p ) {
+			setZombie_game_type( $q.getWybranaOpcja() )
+		};
+		retract( $q );
+end
+rule "Horror pytanie o gre planszowa z zombie"
+	when
+		Horror( monster == "Zombies", zombie_game_type == "Board Game", board_game_preference == null )
+		not PytanieGUI()
+	then
+		PytanieGUI pytanie = new PytanieGUI();
+		pytanie.setTresc( "Survival of the Fittest or Zombies vs Humans?" );
+		java.util.List listaOpcji = new java.util.ArrayList();
+		listaOpcji.add( "Survival of the Fittest" );
+		listaOpcji.add( "Zombies vs. Humans" );
+		pytanie.setOpcje( listaOpcji );
+		insert( pytanie );
+end
+rule "Odp Horror gre planszowa z zombie"
+	when
+		$p : Horror( monster == "Zombies", zombie_game_type == "Board Game", board_game_preference == null )
+		$q : PytanieGUI( wybranaOpcja != null )
+	then
+		modify( $p ) {
+			setBoard_game_preference( $q.getWybranaOpcja() )
+		};
+		retract( $q );
+end
+rule "Horror pytanie o granie zombie"
+	when
+		Horror( monster == "Zombies", zombie_game_type == "Board Game", board_game_preference == "Zombies vs. Humans", play_as_zombies == null )
+		not PytanieGUI()
+	then
+		PytanieGUI pytanie = new PytanieGUI();
+		pytanie.setTresc( "Does anyone want to play as the zombies?" );
+		java.util.List listaOpcji = new java.util.ArrayList();
+		listaOpcji.add( "We're all humans here" );
+		listaOpcji.add( "Sure! Braaaains..." );
+		pytanie.setOpcje( listaOpcji );
+		insert( pytanie );
+end
+rule "Odp Horror granie zombie"
+	when
+		$p : Horror( monster == "Zombies", zombie_game_type == "Board Game", board_game_preference == "Zombies vs. Humans", play_as_zombies == null )
+		$q : PytanieGUI( wybranaOpcja != null )
+	then
+		modify( $p ) {
+			setPlay_as_zombies( $q.getWybranaOpcja() )
+		};
+		retract( $q );
+end
+rule "Horror rekomendacja Resident Evil Deckbuilding Game"
+	when
+		Horror( monster == "Zombies", zombie_game_type == "Card Game" )
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "Resident Evil Deckbuilding Game" );
+		insert( kom );
+end
+rule "Horror rekomendacja City of Horror"
+	when
+		Horror( monster == "Zombies", zombie_game_type == "Board Game", board_game_preference == "Survival of the Fittest" )
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "City of Horror" );
+		insert( kom );
+end
+rule "Horror rekomendacja Zombicide"
+	when
+		Horror( monster == "Zombies", zombie_game_type == "Board Game", board_game_preference == "Zombies vs. Humans", play_as_zombies == "We're all humans here" )
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "Zombicide" );
+		insert( kom );
+end
+rule "Horror rekomendacja Last Night on Earth"
+	when
+		Horror( monster == "Zombies", zombie_game_type == "Board Game", board_game_preference == "Zombies vs. Humans", play_as_zombies == "Sure! Braaaains..." )
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "Last Night on Earth" );
+		insert( kom );
+end
+rule "Horror pytanie Cthulhu"
+	when
+		Horror( monster == "Cthulhu", cthulhu_preference == null )
+		not PytanieGUI()
+	then
+		PytanieGUI pytanie = new PytanieGUI();
+		pytanie.setTresc( "Ever wanted to play on his side?" );
+		java.util.List listaOpcji = new java.util.ArrayList();
+		listaOpcji.add( "Well, maybe a little..." );
+		listaOpcji.add( "Side with Elder Gods? No! Humanity stands together" );
+		pytanie.setOpcje( listaOpcji );
+		insert( pytanie );
+end
+rule "Odp Horror Cthulhu"
+	when
+		$p : Horror( monster == "Cthulhu", cthulhu_preference == null )
+		$q : PytanieGUI( wybranaOpcja != null )
+	then
+		modify( $p ) {
+			setCthulhu_preference( $q.getWybranaOpcja() )
+		};
+		retract( $q );
+end
+rule "Horror pytanie o typ gry Cthulhu"
+	when
+		Horror( monster == "Cthulhu", cthulhu_preference == "Side with Elder Gods? No! Humanity stands together", cthulhu_game_preference == null )
+		not PytanieGUI()
+	then
+		PytanieGUI pytanie = new PytanieGUI();
+		pytanie.setTresc( "An epic investigation or a gateway game?" );
+		java.util.List listaOpcji = new java.util.ArrayList();
+		listaOpcji.add( "I want an epic!" );
+		listaOpcji.add( "Gateway, please" );
+		pytanie.setOpcje( listaOpcji );
+		insert( pytanie );
+end
+rule "Odp Horror typ gry Cthulhu"
+	when
+		$p : Horror( monster == "Cthulhu", cthulhu_preference == "Side with Elder Gods? No! Humanity stands together", cthulhu_game_preference == null )
+		$q : PytanieGUI( wybranaOpcja != null )
+	then
+		modify( $p ) {
+			setCthulhu_game_preference( $q.getWybranaOpcja() )
+		};
+		retract( $q );
+end
+rule "Horror rekomendacja Mansions of Madness"
+	when
+		Horror( monster == "Cthulhu", cthulhu_preference == "Well, maybe a little..." )
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "Mansions of Madness" );
+		insert( kom );
+end
+rule "Horror rekomendacja Arkham Horror"
+	when
+		Horror( monster == "Cthulhu", cthulhu_preference == "Side with Elder Gods? No! Humanity stands together", cthulhu_game_preference == "I want an epic!" )
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "Arkham Horror" );
+		insert( kom );
+end
+rule "Horror rekomendacja Elder Sign"
+	when
+		Horror( monster == "Cthulhu", cthulhu_preference == "Side with Elder Gods? No! Humanity stands together", cthulhu_game_preference == "Gateway, please" )
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "Elder Sign" );
+		insert( kom );
+end
+rule "Horror pytanie Classic Movie Monsters"
+	when
+		Horror( monster == "Classic Movie Monsters", classic_movie_preference == null )
+		not PytanieGUI()
+	then
+		PytanieGUI pytanie = new PytanieGUI();
+		pytanie.setTresc( "Card-based combat or a mystery?" );
+		java.util.List listaOpcji = new java.util.ArrayList();
+		listaOpcji.add( "I'll crush you!" );
+		listaOpcji.add( "I'd rather be a detective" );
+		pytanie.setOpcje( listaOpcji );
+		insert( pytanie );
+end
+rule "Odp Horror Classic Movie Monsters"
+	when
+		$p : Horror( monster == "Classic Movie Monsters", classic_movie_preference == null )
+		$q : PytanieGUI( wybranaOpcja != null )
+	then
+		modify( $p ) {
+			setClassic_movie_preference( $q.getWybranaOpcja() )
+		};
+		retract( $q );
+end
+rule "Horror rekomendacja Nightfall"
+	when
+		Horror( monster == "Classic Movie Monsters", classic_movie_preference == "I'll crush you!" )
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "Nightfall" );
+		insert( kom );
+end
+rule "Horror rekomendacja Betrayal at House on the Hill"
+	when
+		Horror( monster == "Classic Movie Monsters", classic_movie_preference == "I'd rather be a detective" )
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "Betrayal at House on the Hill" );
+		insert( kom );
+end
+
+
 // -------------------------------------------------Strategia theme nie ma znaczenia---------------------------------------------------------------------
 rule "Strategia nie ma znaczenia"
 	when 
@@ -826,3 +1089,4 @@ rule "Konkluzja - chce wojenna"
         kom.setTresc( "A wargame." );
         insert( kom );
 end
+
