@@ -6,3 +6,50 @@ Wersja Eclipse IDE: 2021-12 (4.22.0)
 JDK: 11
 
 Drools: 7.46.0
+
+## Blueprint/Tamplate wszystkich reguł w projekcie 
+
+#### Reguły zadające pytanie
+```java
+rule "<nazwa>"
+	when
+		<klasa>( <warunki> )
+		not PytanieGUI()
+	then
+		PytanieGUI pytanie = new PytanieGUI();
+		pytanie.setTresc( "<Treść pytania>" ); 
+		java.util.List listaOpcji = new java.util.ArrayList();
+		listaOpcji.add( "<Opcja 1>" );
+		listaOpcji.add( "<Opcja 2>" );
+		pytanie.setOpcje( listaOpcji );
+		insert( pytanie );
+end
+```
+
+#### Reguły zbierające odpowiedz
+```java
+rule "<nazwa>"
+	when
+		$p : <klasa>( <warunki> )
+		$q : PytanieGUI( wybranaOpcja != null )
+	then
+		modify( $p ) {
+			set<Nazwa pola klasy w droolsie zaczynająca się wielka literą>( $q.getWybranaOpcja() )
+		};
+		retract( $q );
+end
+```
+
+#### Reguły pokazujące odpowiedz - rekomendacje
+```java
+rule "<klasa> rekomendacja <nazwa wynikowej gry>"
+	when
+		<klasa>( <warunki> )
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "<nazwa gry>" );
+		insert( kom );
+end
+```
