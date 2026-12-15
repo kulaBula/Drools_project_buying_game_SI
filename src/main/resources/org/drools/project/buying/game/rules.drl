@@ -23,6 +23,30 @@ declare CityBuilding
 	elections : String
 	approach : String
 end
+declare Fantasy
+	dungeon_crawl : String
+	serious_game : String
+	player_count : String
+	two_player_style : String
+	multiplayer_style : String
+	playing_with_kids : String
+	campaign : String
+	manage_dungeon : String
+	questing : String
+	deckbuilders : String
+	deckbuilder_style : String
+	lotr_fan : String
+	castle_defense : String
+	castle_defense_style : String
+	fantasy_conquest : String
+	epic_game : String
+	everyday_game : String
+	questing_style : String
+	random_events : String
+	strategy_matters : String
+	storytelling : String
+	cooperative_format : String
+end
 declare Horror
 	monster : String
 	zombie_game_type : String
@@ -164,12 +188,9 @@ end
 rule "Strategia theme fantasy"
 	when 
 		Strategia( czyTak == "Yes", theme == "Fantasy")
-		not KomunikatGUI()
+		not Fantasy()
 	then
-		KomunikatGUI kom = new KomunikatGUI();
-        kom.setTytul( "Wynik" );
-        kom.setTresc( "Fantasy" );
-        insert( kom );
+		insert( new Fantasy() );
 end
 
 //-----------------------------------------------------------Strategia-> City Building -----------------------------------------------------------
@@ -1064,6 +1085,733 @@ rule "Horror rekomendacja Betrayal at House on the Hill"
 		insert( kom );
 end
 
+//----------------------------------------------------Strategia Fantasy ---------------------------------------------------------------------------------
+
+rule "Fantasy pytanie o dungeon crawling"
+	when
+		Fantasy( dungeon_crawl == null )
+		not PytanieGUI()
+	then
+		PytanieGUI pytanie = new PytanieGUI();
+		pytanie.setTresc( "Do you want a dungeon crawling adventure?" );
+		java.util.List listaOpcji = new java.util.ArrayList();
+		listaOpcji.add( "Yes" );
+		listaOpcji.add( "No" );
+		pytanie.setOpcje( listaOpcji );
+		insert( pytanie );
+end
+rule "Odp Fantasy dungeon crawling"
+	when
+		$p : Fantasy( dungeon_crawl == null )
+		$q : PytanieGUI( wybranaOpcja != null )
+	then
+		modify( $p ) {
+			setDungeon_crawl( $q.getWybranaOpcja() )
+		};
+		retract( $q );
+end
+rule "Fantasy pytanie czy powazna gra"
+	when
+		Fantasy( dungeon_crawl == "Yes", serious_game == null )
+		not PytanieGUI()
+	then
+		PytanieGUI pytanie = new PytanieGUI();
+		pytanie.setTresc( "A serious one?" );
+		java.util.List listaOpcji = new java.util.ArrayList();
+		listaOpcji.add( "Yes" );
+		listaOpcji.add( "No" );
+		pytanie.setOpcje( listaOpcji );
+		insert( pytanie );
+end
+rule "Odp Fantasy powazna gra"
+	when
+		$p : Fantasy( dungeon_crawl == "Yes", serious_game == null )
+		$q : PytanieGUI( wybranaOpcja != null )
+	then
+		modify( $p ) {
+			setSerious_game( $q.getWybranaOpcja() )
+		};
+		retract( $q );
+end
+rule "Fantasy rekomendacja Munchkin"
+	when
+		Fantasy( dungeon_crawl == "Yes", serious_game == "No" )
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "Munchkin" );
+		insert( kom );
+end
+rule "Fantasy pytanie o liczbe graczy"
+	when
+		Fantasy( dungeon_crawl == "Yes", serious_game == "Yes", player_count == null )
+		not PytanieGUI()
+	then
+		PytanieGUI pytanie = new PytanieGUI();
+		pytanie.setTresc( "How many players?" );
+		java.util.List listaOpcji = new java.util.ArrayList();
+		listaOpcji.add( "Just the two of us" );
+		listaOpcji.add( "More than two" );
+		pytanie.setOpcje( listaOpcji );
+		insert( pytanie );
+end
+rule "Odp Fantasy liczba graczy"
+	when
+		$p : Fantasy( dungeon_crawl == "Yes", serious_game == "Yes", player_count == null )
+		$q : PytanieGUI( wybranaOpcja != null )
+	then
+		modify( $p ) {
+			setPlayer_count( $q.getWybranaOpcja() )
+		};
+		retract( $q );
+end
+rule "Fantasy pytanie o styl dwuosobowy"
+	when
+		Fantasy( dungeon_crawl == "Yes", serious_game == "Yes", player_count == "Just the two of us", two_player_style == null )
+		not PytanieGUI()
+	then
+		PytanieGUI pytanie = new PytanieGUI();
+		pytanie.setTresc( "Crush or out-maneuver your enemies?" );
+		java.util.List listaOpcji = new java.util.ArrayList();
+		listaOpcji.add( "Fight" );
+		listaOpcji.add( "Maneuver" );
+		pytanie.setOpcje( listaOpcji );
+		insert( pytanie );
+end
+rule "Odp Fantasy styl dwuosobowy"
+	when
+		$p : Fantasy( dungeon_crawl == "Yes", serious_game == "Yes", player_count == "Just the two of us", two_player_style == null )
+		$q : PytanieGUI( wybranaOpcja != null )
+	then
+		modify( $p ) {
+			setTwo_player_style( $q.getWybranaOpcja() )
+		};
+		retract( $q );
+end
+rule "Fantasy rekomendacja Claustrophobia"
+	when
+		Fantasy( dungeon_crawl == "Yes", serious_game == "Yes", player_count == "Just the two of us", two_player_style == "Fight" )
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "Claustrophobia" );
+		insert( kom );
+end
+rule "Fantasy rekomendacja Dungeon Twister 2 Prison"
+	when
+		Fantasy( dungeon_crawl == "Yes", serious_game == "Yes", player_count == "Just the two of us", two_player_style == "Maneuver" )
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "Dungeon Twister 2: Prison" );
+		insert( kom );
+end
+rule "Fantasy pytanie kooperacyjna czy rywalizacyjna"
+	when
+		Fantasy( dungeon_crawl == "Yes", serious_game == "Yes", player_count == "More than two", multiplayer_style == null )
+		not PytanieGUI()
+	then
+		PytanieGUI pytanie = new PytanieGUI();
+		pytanie.setTresc( "Cooperative or Competitive?" );
+		java.util.List listaOpcji = new java.util.ArrayList();
+		listaOpcji.add( "Cooperative" );
+		listaOpcji.add( "Competitive" );
+		pytanie.setOpcje( listaOpcji );
+		insert( pytanie );
+end
+rule "Odp Fantasy kooperacyjna czy rywalizacyjna"
+	when
+		$p : Fantasy( dungeon_crawl == "Yes", serious_game == "Yes", player_count == "More than two", multiplayer_style == null )
+		$q : PytanieGUI( wybranaOpcja != null )
+	then
+		modify( $p ) {
+			setMultiplayer_style( $q.getWybranaOpcja() )
+		};
+		retract( $q );
+end
+rule "Fantasy pytanie granie z dziecmi"
+	when
+		Fantasy( dungeon_crawl == "Yes", serious_game == "Yes", player_count == "More than two", multiplayer_style == "Cooperative", playing_with_kids == null )
+		not PytanieGUI()
+	then
+		PytanieGUI pytanie = new PytanieGUI();
+		pytanie.setTresc( "Playing with kids?" );
+		java.util.List listaOpcji = new java.util.ArrayList();
+		listaOpcji.add( "Yes" );
+		listaOpcji.add( "No" );
+		pytanie.setOpcje( listaOpcji );
+		insert( pytanie );
+end
+rule "Odp Fantasy granie z dziecmi"
+	when
+		$p : Fantasy( dungeon_crawl == "Yes", serious_game == "Yes", player_count == "More than two", multiplayer_style == "Cooperative", playing_with_kids == null )
+		$q : PytanieGUI( wybranaOpcja != null )
+	then
+		modify( $p ) {
+			setPlaying_with_kids( $q.getWybranaOpcja() )
+		};
+		retract( $q );
+end
+rule "Fantasy rekomendacja Mice and Mystics"
+	when
+		Fantasy( dungeon_crawl == "Yes", serious_game == "Yes", player_count == "More than two", multiplayer_style == "Cooperative", playing_with_kids == "Yes" )
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "Mice & Mystics" );
+		insert( kom );
+end
+rule "Fantasy rekomendacja Legend of Drizzt"
+	when
+		Fantasy( dungeon_crawl == "Yes", serious_game == "Yes", player_count == "More than two", multiplayer_style == "Cooperative", playing_with_kids == "No" )
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "Dungeons and Dragons: Legend of Drizzt" );
+		insert( kom );
+end
+rule "Fantasy pytanie o kampanie"
+	when
+		Fantasy( dungeon_crawl == "Yes", serious_game == "Yes", player_count == "More than two", multiplayer_style == "Competitive", campaign == null )
+		not PytanieGUI()
+	then
+		PytanieGUI pytanie = new PytanieGUI();
+		pytanie.setTresc( "Do you want a campaign?" );
+		java.util.List listaOpcji = new java.util.ArrayList();
+		listaOpcji.add( "Yes" );
+		listaOpcji.add( "Just one game" );
+		pytanie.setOpcje( listaOpcji );
+		insert( pytanie );
+end
+rule "Odp Fantasy kampania"
+	when
+		$p : Fantasy( dungeon_crawl == "Yes", serious_game == "Yes", player_count == "More than two", multiplayer_style == "Competitive", campaign == null )
+		$q : PytanieGUI( wybranaOpcja != null )
+	then
+		modify( $p ) {
+			setCampaign( $q.getWybranaOpcja() )
+		};
+		retract( $q );
+end
+rule "Fantasy rekomendacja Descent"
+	when
+		Fantasy( dungeon_crawl == "Yes", serious_game == "Yes", player_count == "More than two", multiplayer_style == "Competitive", campaign == "Yes" )
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "Descent: Journeys in the Dark 2nd Edition" );
+		insert( kom );
+end
+rule "Fantasy rekomendacja Dungeon Run"
+	when
+		Fantasy( dungeon_crawl == "Yes", serious_game == "Yes", player_count == "More than two", multiplayer_style == "Competitive", campaign == "Just one game" )
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "Dungeon Run" );
+		insert( kom );
+end
+rule "Fantasy pytanie o zarzadzanie dungeonem"
+	when
+		Fantasy( dungeon_crawl == "No", manage_dungeon == null )
+		not PytanieGUI()
+	then
+		PytanieGUI pytanie = new PytanieGUI();
+		pytanie.setTresc( "How about managing your own dungeon?" );
+		java.util.List listaOpcji = new java.util.ArrayList();
+		listaOpcji.add( "Yes" );
+		listaOpcji.add( "No" );
+		pytanie.setOpcje( listaOpcji );
+		insert( pytanie );
+end
+rule "Odp Fantasy zarzadzanie dungeonem"
+	when
+		$p : Fantasy( dungeon_crawl == "No", manage_dungeon == null )
+		$q : PytanieGUI( wybranaOpcja != null )
+	then
+		modify( $p ) {
+			setManage_dungeon( $q.getWybranaOpcja() )
+		};
+		retract( $q );
+end
+rule "Fantasy rekomendacja Dungeon Lords"
+	when
+		Fantasy( dungeon_crawl == "No", manage_dungeon == "Yes" )
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "Dungeon Lords" );
+		insert( kom );
+end
+rule "Fantasy pytanie o questing"
+	when
+		Fantasy( dungeon_crawl == "No", manage_dungeon == "No", questing == null )
+		not PytanieGUI()
+	then
+		PytanieGUI pytanie = new PytanieGUI();
+		pytanie.setTresc( "Want the whole questing thing, eh?" );
+		java.util.List listaOpcji = new java.util.ArrayList();
+		listaOpcji.add( "Yes" );
+		listaOpcji.add( "No" );
+		pytanie.setOpcje( listaOpcji );
+		insert( pytanie );
+end
+rule "Odp Fantasy questing"
+	when
+		$p : Fantasy( dungeon_crawl == "No", manage_dungeon == "No", questing == null )
+		$q : PytanieGUI( wybranaOpcja != null )
+	then
+		modify( $p ) {
+			setQuesting( $q.getWybranaOpcja() )
+		};
+		retract( $q );
+end
+rule "Fantasy pytanie o deckbuildery"
+	when
+		Fantasy( dungeon_crawl == "No", manage_dungeon == "No", questing == "No", deckbuilders == null )
+		not PytanieGUI()
+	then
+		PytanieGUI pytanie = new PytanieGUI();
+		pytanie.setTresc( "Do you like Deckbuilders?" );
+		java.util.List listaOpcji = new java.util.ArrayList();
+		listaOpcji.add( "Yes" );
+		listaOpcji.add( "No" );
+		pytanie.setOpcje( listaOpcji );
+		insert( pytanie );
+end
+rule "Odp Fantasy deckbuildery"
+	when
+		$p : Fantasy( dungeon_crawl == "No", manage_dungeon == "No", questing == "No", deckbuilders == null )
+		$q : PytanieGUI( wybranaOpcja != null )
+	then
+		modify( $p ) {
+			setDeckbuilders( $q.getWybranaOpcja() )
+		};
+		retract( $q );
+end
+rule "Fantasy pytanie o styl deckbuildera"
+	when
+		Fantasy( dungeon_crawl == "No", manage_dungeon == "No", questing == "No", deckbuilders == "Yes", deckbuilder_style == null )
+		not PytanieGUI()
+	then
+		PytanieGUI pytanie = new PytanieGUI();
+		pytanie.setTresc( "Competitive Deck Builders?" );
+		java.util.List listaOpcji = new java.util.ArrayList();
+		listaOpcji.add( "Competitive" );
+		listaOpcji.add( "Cooperative" );
+		pytanie.setOpcje( listaOpcji );
+		insert( pytanie );
+end
+rule "Odp Fantasy styl deckbuildera"
+	when
+		$p : Fantasy( dungeon_crawl == "No", manage_dungeon == "No", questing == "No", deckbuilders == "Yes", deckbuilder_style == null )
+		$q : PytanieGUI( wybranaOpcja != null )
+	then
+		modify( $p ) {
+			setDeckbuilder_style( $q.getWybranaOpcja() )
+		};
+		retract( $q );
+end
+rule "Fantasy rekomendacja Thunderstone Advance"
+	when
+		Fantasy( dungeon_crawl == "No", manage_dungeon == "No", questing == "No", deckbuilders == "Yes", deckbuilder_style == "Competitive" )
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "Thunderstone: Advance" );
+		insert( kom );
+end
+rule "Fantasy rekomendacja Rune Age"
+	when
+		Fantasy( dungeon_crawl == "No", manage_dungeon == "No", questing == "No", deckbuilders == "Yes", deckbuilder_style == "Cooperative" )
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "Rune Age" );
+		insert( kom );
+end
+rule "Fantasy pytanie o fanow Wladcy Pierscieni"
+	when
+		Fantasy( dungeon_crawl == "No", manage_dungeon == "No", questing == "No", deckbuilders == "No", lotr_fan == null )
+		not PytanieGUI()
+	then
+		PytanieGUI pytanie = new PytanieGUI();
+		pytanie.setTresc( "Lord of the Rings fan?" );
+		java.util.List listaOpcji = new java.util.ArrayList();
+		listaOpcji.add( "Yes" );
+		listaOpcji.add( "No" );
+		pytanie.setOpcje( listaOpcji );
+		insert( pytanie );
+end
+rule "Odp Fantasy fan Wladcy Pierscieni"
+	when
+		$p : Fantasy( dungeon_crawl == "No", manage_dungeon == "No", questing == "No", deckbuilders == "No", lotr_fan == null )
+		$q : PytanieGUI( wybranaOpcja != null )
+	then
+		modify( $p ) {
+			setLotr_fan( $q.getWybranaOpcja() )
+		};
+		retract( $q );
+end
+rule "Fantasy rekomendacja War of the Ring"
+	when
+		Fantasy( dungeon_crawl == "No", manage_dungeon == "No", questing == "No", deckbuilders == "No", lotr_fan == "Yes" )
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "War of the Ring" );
+		insert( kom );
+end
+rule "Fantasy pytanie o obrone zamku"
+	when
+		Fantasy( dungeon_crawl == "No", manage_dungeon == "No", questing == "No", deckbuilders == "No", lotr_fan == "No", castle_defense == null )
+		not PytanieGUI()
+	then
+		PytanieGUI pytanie = new PytanieGUI();
+		pytanie.setTresc( "How about castle defense?" );
+		java.util.List listaOpcji = new java.util.ArrayList();
+		listaOpcji.add( "Sounds fun!" );
+		listaOpcji.add( "Not for me" );
+		pytanie.setOpcje( listaOpcji );
+		insert( pytanie );
+end
+rule "Odp Fantasy obrona zamku"
+	when
+		$p : Fantasy( dungeon_crawl == "No", manage_dungeon == "No", questing == "No", deckbuilders == "No", lotr_fan == "No", castle_defense == null )
+		$q : PytanieGUI( wybranaOpcja != null )
+	then
+		modify( $p ) {
+			setCastle_defense( $q.getWybranaOpcja() )
+		};
+		retract( $q );
+end
+rule "Fantasy pytanie o styl obrony zamku"
+	when
+		Fantasy( dungeon_crawl == "No", manage_dungeon == "No", questing == "No", deckbuilders == "No", lotr_fan == "No", castle_defense == "Sounds fun! ", castle_defense_style == null )
+		not PytanieGUI()
+	then
+		PytanieGUI pytanie = new PytanieGUI();
+		pytanie.setTresc( "Cooperative or Competitive?" );
+		java.util.List listaOpcji = new java.util.ArrayList();
+		listaOpcji.add( "Cooperative" );
+		listaOpcji.add( "Competitive" );
+		pytanie.setOpcje( listaOpcji );
+		insert( pytanie );
+end
+rule "Odp Fantasy styl obrony zamku"
+	when
+		$p : Fantasy( dungeon_crawl == "No", manage_dungeon == "No", questing == "No", deckbuilders == "No", lotr_fan == "No", castle_defense == "Sounds fun! ", castle_defense_style == null )
+		$q : PytanieGUI( wybranaOpcja != null )
+	then
+		modify( $p ) {
+			setCastle_defense_style( $q.getWybranaOpcja() )
+		};
+		retract( $q );
+end
+rule "Fantasy rekomendacja Dragon Rampage"
+	when
+		Fantasy( dungeon_crawl == "No", manage_dungeon == "No", questing == "No", deckbuilders == "No", lotr_fan == "No", castle_defense == "Sounds fun! ", castle_defense_style == "Competitive" )
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "Dragon Rampage" );
+		insert( kom );
+end
+rule "Fantasy rekomendacja Castle Panic"
+	when
+		Fantasy( dungeon_crawl == "No", manage_dungeon == "No", questing == "No", deckbuilders == "No", lotr_fan == "No", castle_defense == "Sounds fun! ", castle_defense_style == "Cooperative" )
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "Castle Panic" );
+		insert( kom );
+end
+rule "Fantasy pytanie o podboj swiata fantasy"
+	when
+		Fantasy( dungeon_crawl == "No", manage_dungeon == "No", questing == "No", deckbuilders == "No", lotr_fan == "No", castle_defense == "Not for me", fantasy_conquest == null )
+		not PytanieGUI()
+	then
+		PytanieGUI pytanie = new PytanieGUI();
+		pytanie.setTresc( "Conquest in a fantasy world?" );
+		java.util.List listaOpcji = new java.util.ArrayList();
+		listaOpcji.add( "Yes" );
+		listaOpcji.add( "No" );
+		pytanie.setOpcje( listaOpcji );
+		insert( pytanie );
+end
+rule "Odp Fantasy podboj swiata fantasy"
+	when
+		$p : Fantasy( dungeon_crawl == "No", manage_dungeon == "No", questing == "No", deckbuilders == "No", lotr_fan == "No", castle_defense == "Not for me", fantasy_conquest == null )
+		$q : PytanieGUI( wybranaOpcja != null )
+	then
+		modify( $p ) {
+			setFantasy_conquest( $q.getWybranaOpcja() )
+		};
+		retract( $q );
+end
+rule "Fantasy pytanie czy gra ma byc epicka"
+	when
+		Fantasy( dungeon_crawl == "No", manage_dungeon == "No", questing == "No", deckbuilders == "No", lotr_fan == "No", castle_defense == "Not for me", fantasy_conquest == "Yes", epic_game == null )
+		not PytanieGUI()
+	then
+		PytanieGUI pytanie = new PytanieGUI();
+		pytanie.setTresc( "Epic?" );
+		java.util.List listaOpcji = new java.util.ArrayList();
+		listaOpcji.add( "Yes! It's gotta be big" );
+		listaOpcji.add( "No, keep it quick" );
+		pytanie.setOpcje( listaOpcji );
+		insert( pytanie );
+end
+rule "Odp Fantasy epicka gra"
+	when
+		$p : Fantasy( dungeon_crawl == "No", manage_dungeon == "No", questing == "No", deckbuilders == "No", lotr_fan == "No", castle_defense == "Not for me", fantasy_conquest == "Yes", epic_game == null )
+		$q : PytanieGUI( wybranaOpcja != null )
+	then
+		modify( $p ) {
+			setEpic_game( $q.getWybranaOpcja() )
+		};
+		retract( $q );
+end
+rule "Fantasy rekomendacja Runewars"
+	when
+		Fantasy( dungeon_crawl == "No", manage_dungeon == "No", questing == "No", deckbuilders == "No", lotr_fan == "No", castle_defense == "Not for me", fantasy_conquest == "Yes", epic_game == "Yes! It's gotta be big" )
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "Runewars" );
+		insert( kom );
+end
+rule "Fantasy rekomendacja Small World"
+	when
+		Fantasy( dungeon_crawl == "No", manage_dungeon == "No", questing == "No", deckbuilders == "No", lotr_fan == "No", castle_defense == "Not for me", fantasy_conquest == "Yes", epic_game == "No, keep it quick" )
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "Small World" );
+		insert( kom );
+end
+rule "Fantasy pytanie o codzienna rozgrywke"
+	when
+		Fantasy( dungeon_crawl == "No", manage_dungeon == "No", questing == "No", deckbuilders == "No", lotr_fan == "No", castle_defense == "Not for me", fantasy_conquest == "No", everyday_game == null )
+		not PytanieGUI()
+	then
+		PytanieGUI pytanie = new PytanieGUI();
+		pytanie.setTresc( "Everyday life, eh?" );
+		java.util.List listaOpcji = new java.util.ArrayList();
+		listaOpcji.add( "Running a business" );
+		listaOpcji.add( "Relaxing after work" );
+		listaOpcji.add( "Annihilating your business rivals" );
+		pytanie.setOpcje( listaOpcji );
+		insert( pytanie );
+end
+rule "Odp Fantasy codzienna rozgrywka"
+	when
+		$p : Fantasy( dungeon_crawl == "No", manage_dungeon == "No", questing == "No", deckbuilders == "No", lotr_fan == "No", castle_defense == "Not for me", fantasy_conquest == "No", everyday_game == null )
+		$q : PytanieGUI( wybranaOpcja != null )
+	then
+		modify( $p ) {
+			setEveryday_game( $q.getWybranaOpcja() )
+		};
+		retract( $q );
+end
+rule "Fantasy rekomendacja Dungeon Petz"
+	when
+		Fantasy( dungeon_crawl == "No", manage_dungeon == "No", questing == "No", deckbuilders == "No", lotr_fan == "No", castle_defense == "Not for me", fantasy_conquest == "No", everyday_game == "Running a business" )
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "Dungeon Petz" );
+		insert( kom );
+end
+rule "Fantasy rekomendacja Red Dragon Inn"
+	when
+		Fantasy( dungeon_crawl == "No", manage_dungeon == "No", questing == "No", deckbuilders == "No", lotr_fan == "No", castle_defense == "Not for me", fantasy_conquest == "No", everyday_game == "Relaxing after work" )
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "Red Dragon Inn" );
+		insert( kom );
+end
+rule "Fantasy rekomendacja Mage Wars"
+	when
+		Fantasy( dungeon_crawl == "No", manage_dungeon == "No", questing == "No", deckbuilders == "No", lotr_fan == "No", castle_defense == "Not for me", fantasy_conquest == "No", everyday_game == "Annihilating your business rivals" )
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "Mage Wars" );
+		insert( kom );
+end
+rule "Fantasy pytanie o styl questing"
+	when
+		Fantasy( dungeon_crawl == "No", manage_dungeon == "No", questing == "Yes", questing_style == null )
+		not PytanieGUI()
+	then
+		PytanieGUI pytanie = new PytanieGUI();
+		pytanie.setTresc( "Competitive or Cooperative?" );
+		java.util.List listaOpcji = new java.util.ArrayList();
+		listaOpcji.add( "Competitive" );
+		listaOpcji.add( "Cooperative - if I can backstab" );
+		listaOpcji.add( "Cooperative Board game or card game?" );
+		pytanie.setOpcje( listaOpcji );
+		insert( pytanie );
+end
+rule "Odp Fantasy styl questing"
+	when
+		$p : Fantasy( dungeon_crawl == "No", manage_dungeon == "No", questing == "Yes", questing_style == null )
+		$q : PytanieGUI( wybranaOpcja != null )
+	then
+		modify( $p ) {
+			setQuesting_style( $q.getWybranaOpcja() )
+		};
+		retract( $q );
+end
+rule "Fantasy rekomendacja Shadows Over Camelot"
+	when
+		Fantasy( dungeon_crawl == "No", manage_dungeon == "No", questing == "Yes", questing_style == "Cooperative - if I can backstab" )
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "Shadows Over Camelot" );
+		insert( kom );
+end
+rule "Fantasy pytanie o planszowa czy karciana cooperative"
+	when
+		Fantasy( dungeon_crawl == "No", manage_dungeon == "No", questing == "Yes", questing_style == "Cooperative Board game or card game?", cooperative_format == null )
+		not PytanieGUI()
+	then
+		PytanieGUI pytanie = new PytanieGUI();
+		pytanie.setTresc( "Board game or card game?" );
+		java.util.List listaOpcji = new java.util.ArrayList();
+		listaOpcji.add( "Boards" );
+		listaOpcji.add( "Cards" );
+		pytanie.setOpcje( listaOpcji );
+		insert( pytanie );
+end
+rule "Odp Fantasy planszowa czy karciana cooperative"
+	when
+		$p : Fantasy( dungeon_crawl == "No", manage_dungeon == "No", questing == "Yes", questing_style == "Cooperative Board game or card game?", cooperative_format == null )
+		$q : PytanieGUI( wybranaOpcja != null )
+	then
+		modify( $p ) {
+			setCooperative_format( $q.getWybranaOpcja() )
+		};
+		retract( $q );
+end
+rule "Fantasy rekomendacja Defenders of the Realm"
+	when
+		Fantasy( dungeon_crawl == "No", manage_dungeon == "No", questing == "Yes", questing_style == "Cooperative Board game or card game?", cooperative_format == "Boards" )
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "Defenders of the Realm" );
+		insert( kom );
+end
+rule "Fantasy rekomendacja Lord of the Rings Living Card Game"
+	when
+		Fantasy( dungeon_crawl == "No", manage_dungeon == "No", questing == "Yes", questing_style == "Cooperative Board game or card game?", cooperative_format == "Cards" )
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "Lord of the Rings Living Card Game" );
+		insert( kom );
+end
+rule "Fantasy pytanie o random events"
+	when
+		Fantasy( dungeon_crawl == "No", manage_dungeon == "No", questing == "Yes", questing_style == "Competitive", random_events == null )
+		not PytanieGUI()
+	then
+		PytanieGUI pytanie = new PytanieGUI();
+		pytanie.setTresc( "Mind getting trounced by random events?" ); //POPRAWKA
+		java.util.List listaOpcji = new java.util.ArrayList();
+		listaOpcji.add( "Yes, strategy matters" ); 
+		listaOpcji.add( "No, it's the experience tha counts" ); 
+		pytanie.setOpcje( listaOpcji );
+		insert( pytanie );
+end
+rule "Odp Fantasy random events"
+	when
+		$p : Fantasy( dungeon_crawl == "No", manage_dungeon == "No", questing == "Yes", questing_style == "Competitive", random_events == null )
+		$q : PytanieGUI( wybranaOpcja != null )
+	then
+		modify( $p ) {
+			setRandom_events( $q.getWybranaOpcja() )
+		};
+		retract( $q );
+end
+rule "Fantasy rekomendacja Shadows Over Camelot po random events"
+	when
+		Fantasy( dungeon_crawl == "No", manage_dungeon == "No", questing == "Yes", questing_style == "Competitive", random_events == "Yes, strategy matters" )
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "Mage Knight" ); 
+		insert( kom );
+end
+rule "Fantasy pytanie czy strategia ma znaczenie"
+	when
+		Fantasy( dungeon_crawl == "No", manage_dungeon == "No", questing == "Yes", questing_style == "Competitive", random_events == "No, it's the experience tha counts", strategy_matters == null )
+		not PytanieGUI()
+	then
+		PytanieGUI pytanie = new PytanieGUI();
+		pytanie.setTresc( "Is storytelling important?" );
+		java.util.List listaOpcji = new java.util.ArrayList();
+		listaOpcji.add( "Yes" );
+		listaOpcji.add( "Not as much as combat" );
+		pytanie.setOpcje( listaOpcji );
+		insert( pytanie );
+end
+rule "Odp Fantasy znaczenie strategii"
+	when
+		$p : Fantasy( dungeon_crawl == "No", manage_dungeon == "No", questing == "Yes", questing_style == "Competitive", random_events == "No, it's the experience tha counts", strategy_matters == null )
+		$q : PytanieGUI( wybranaOpcja != null )
+	then
+		modify( $p ) {
+			setStrategy_matters( $q.getWybranaOpcja() )
+		};
+		retract( $q );
+end
+rule "Fantasy rekomendacja Tales of the Arabian Nights"
+	when
+		Fantasy( dungeon_crawl == "No", manage_dungeon == "No", questing == "Yes", questing_style == "Competitive", random_events == "No, it's the experience tha counts", strategy_matters == "Yes" )
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "Tales of the Arabian Nights" );
+		insert( kom );
+end
+rule "Fantasy rekomendacja Talisman"
+	when
+		Fantasy( dungeon_crawl == "No", manage_dungeon == "No", questing == "Yes", questing_style == "Competitive", random_events == "No, it's the experience tha counts", strategy_matters == "Not as much as combat!", storytelling == null )
+		not PytanieGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "Talisman" );
+		insert( kom );
+end
 
 // -------------------------------------------------Strategia theme nie ma znaczenia---------------------------------------------------------------------
 rule "Strategia nie ma znaczenia"
