@@ -57,7 +57,16 @@ declare Horror
 	classic_movie_preference : String
 end
 declare NieStrategia
-	cos: String
+	most_important : String
+	non_gamers_kids : String
+	animals : String
+	attention_span : String
+	abstract_game : String
+	insects : String
+	hold_grudges : String
+	trains : String
+	dice : String
+	negotiation : String
 end
 declare GraWojenna
 	player_count : String
@@ -1830,12 +1839,340 @@ end
 rule "Strategia nie ma znaczenia"
 	when 
 		Strategia( czyTak == "No", theme == null)
+		not NieStrategia()
+	then
+		insert( new NieStrategia() );
+end
+
+rule "Strategia bez tematu pytanie o priorytet"
+	when
+		NieStrategia( most_important == null )
+		not PytanieGUI()
+	then
+		PytanieGUI pytanie = new PytanieGUI();
+		pytanie.setTresc( "What's most important to you?" );
+		java.util.List listaOpcji = new java.util.ArrayList();
+		listaOpcji.add( "Give me good mechanics over theme" ); // TODO: Gałąź do zrobienia!
+		listaOpcji.add( "I'm playing with Non-Gamers" );
+		pytanie.setOpcje( listaOpcji );
+		insert( pytanie );
+end
+rule "Odp Strategia bez tematu priorytet"
+	when
+		$p : NieStrategia( most_important == null )
+		$q : PytanieGUI( wybranaOpcja != null )
+	then
+		modify( $p ) {
+			setMost_important( $q.getWybranaOpcja() )
+		};
+		retract( $q );
+end
+rule "Non-Gamers pytanie czy to dzieci"
+	when
+		NieStrategia( most_important == "I'm playing with Non-Gamers", non_gamers_kids == null )
+		not PytanieGUI()
+	then
+		PytanieGUI pytanie = new PytanieGUI();
+		pytanie.setTresc( "Are they kids?" );
+		java.util.List listaOpcji = new java.util.ArrayList();
+		listaOpcji.add( "Yes" );
+		listaOpcji.add( "No" );
+		pytanie.setOpcje( listaOpcji );
+		insert( pytanie );
+end
+rule "Odp Non-Gamers dzieci"
+	when
+		$p : NieStrategia( most_important == "I'm playing with Non-Gamers", non_gamers_kids == null )
+		$q : PytanieGUI( wybranaOpcja != null )
+	then
+		modify( $p ) {
+			setNon_gamers_kids( $q.getWybranaOpcja() )
+		};
+		retract( $q );
+end
+rule "Non-Gamers pytanie czy lubia zwierzeta"
+	when
+		NieStrategia( most_important == "I'm playing with Non-Gamers", non_gamers_kids == "Yes", animals == null )
+		not PytanieGUI()
+	then
+		PytanieGUI pytanie = new PytanieGUI();
+		pytanie.setTresc( "Do they like animals?" );
+		java.util.List listaOpcji = new java.util.ArrayList();
+		listaOpcji.add( "Yes" );
+		listaOpcji.add( "No" );
+		pytanie.setOpcje( listaOpcji );
+		insert( pytanie );
+end
+rule "Odp Non-Gamers zwierzeta"
+	when
+		$p : NieStrategia( most_important == "I'm playing with Non-Gamers", non_gamers_kids == "Yes", animals == null )
+		$q : PytanieGUI( wybranaOpcja != null )
+	then
+		modify( $p ) {
+			setAnimals( $q.getWybranaOpcja() )
+		};
+		retract( $q );
+end
+rule "Non-Gamers pytanie o attention span"
+	when
+		NieStrategia( most_important == "I'm playing with Non-Gamers", non_gamers_kids == "Yes", animals == "Yes", attention_span == null )
+		not PytanieGUI()
+	then
+		PytanieGUI pytanie = new PytanieGUI();
+		pytanie.setTresc( "How's their attention span?" );
+		java.util.List listaOpcji = new java.util.ArrayList();
+		listaOpcji.add( "Pretty long" );
+		listaOpcji.add( "Pretty short" );
+		pytanie.setOpcje( listaOpcji );
+		insert( pytanie );
+end
+rule "Odp Non-Gamers attention span"
+	when
+		$p : NieStrategia( most_important == "I'm playing with Non-Gamers", non_gamers_kids == "Yes", animals == "Yes", attention_span == null )
+		$q : PytanieGUI( wybranaOpcja != null )
+	then
+		modify( $p ) {
+			setAttention_span( $q.getWybranaOpcja() )
+		};
+		retract( $q );
+end
+rule "Non-Gamers rekomendacja Zooloretto"
+	when
+		NieStrategia( most_important == "I'm playing with Non-Gamers", non_gamers_kids == "Yes", animals == "Yes", attention_span == "Pretty long" )
 		not KomunikatGUI()
 	then
 		KomunikatGUI kom = new KomunikatGUI();
-        kom.setTytul( "Wynik" );
-        kom.setTresc( "A wargame." );
-        insert( kom );
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "Zooloretto" );
+		insert( kom );
+end
+rule "Non-Gamers rekomendacja Hey Thats My Fish"
+	when
+		NieStrategia( most_important == "I'm playing with Non-Gamers", non_gamers_kids == "Yes", animals == "Yes", attention_span == "Pretty short" )
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "Hey! That's My Fish" );
+		insert( kom );
+end
+rule "Non-Gamers pytanie o abstract game"
+	when
+		NieStrategia( most_important == "I'm playing with Non-Gamers", non_gamers_kids == "Yes", animals == "No", abstract_game == null )
+		not PytanieGUI()
+	then
+		PytanieGUI pytanie = new PytanieGUI();
+		pytanie.setTresc( "How about something more abstract?" );
+		java.util.List listaOpcji = new java.util.ArrayList();
+		listaOpcji.add( "Sure" );
+		listaOpcji.add( "No thanks" );
+		pytanie.setOpcje( listaOpcji );
+		insert( pytanie );
+end
+rule "Odp Non-Gamers abstract game"
+	when
+		$p : NieStrategia( most_important == "I'm playing with Non-Gamers", non_gamers_kids == "Yes", animals == "No", abstract_game == null )
+		$q : PytanieGUI( wybranaOpcja != null )
+	then
+		modify( $p ) {
+			setAbstract_game( $q.getWybranaOpcja() )
+		};
+		retract( $q );
+end
+rule "Non-Gamers pytanie o owady"
+	when
+		NieStrategia( most_important == "I'm playing with Non-Gamers", non_gamers_kids == "Yes", animals == "No", abstract_game == "Sure", insects == null )
+		not PytanieGUI()
+	then
+		PytanieGUI pytanie = new PytanieGUI();
+		pytanie.setTresc( "Anybody scared of insects?" );
+		java.util.List listaOpcji = new java.util.ArrayList();
+		listaOpcji.add( "Maybe a little..." );
+		listaOpcji.add( "Nope!" );
+		pytanie.setOpcje( listaOpcji );
+		insert( pytanie );
+end
+rule "Odp Non-Gamers owady"
+	when
+		$p : NieStrategia( most_important == "I'm playing with Non-Gamers", non_gamers_kids == "Yes", animals == "No", abstract_game == "Sure", insects == null )
+		$q : PytanieGUI( wybranaOpcja != null )
+	then
+		modify( $p ) {
+			setInsects( $q.getWybranaOpcja() )
+		};
+		retract( $q );
+end
+rule "Non-Gamers rekomendacja Ingenious"
+	when
+		NieStrategia( most_important == "I'm playing with Non-Gamers", non_gamers_kids == "Yes", animals == "No", abstract_game == "Sure", insects == "Maybe a little..." )
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "Ingenious" );
+		insert( kom );
+end
+rule "Non-Gamers rekomendacja Hive"
+	when
+		NieStrategia( most_important == "I'm playing with Non-Gamers", non_gamers_kids == "Yes", animals == "No", abstract_game == "Sure", insects == "Nope!" )
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "Hive" );
+		insert( kom );
+end
+rule "Non-Gamers rekomendacja River Dragons"
+	when
+		NieStrategia( most_important == "I'm playing with Non-Gamers", non_gamers_kids == "Yes", animals == "No", abstract_game == "No thanks" )
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "River Dragons" );
+		insert( kom );
+end
+rule "Non-Gamers pytanie czy trzymaja urazy"
+	when
+		NieStrategia( most_important == "I'm playing with Non-Gamers", non_gamers_kids == "No", hold_grudges == null )
+		not PytanieGUI()
+	then
+		PytanieGUI pytanie = new PytanieGUI();
+		pytanie.setTresc( "Do they hold grudges?" );
+		java.util.List listaOpcji = new java.util.ArrayList();
+		listaOpcji.add( "Yes" );
+		listaOpcji.add( "No" );
+		pytanie.setOpcje( listaOpcji );
+		insert( pytanie );
+end
+rule "Odp Non-Gamers urazy"
+	when
+		$p : NieStrategia( most_important == "I'm playing with Non-Gamers", non_gamers_kids == "No", hold_grudges == null )
+		$q : PytanieGUI( wybranaOpcja != null )
+	then
+		modify( $p ) {
+			setHold_grudges( $q.getWybranaOpcja() )
+		};
+		retract( $q );
+end
+rule "Non-Gamers rekomendacja Survive Escape from Atlantis"
+	when
+		NieStrategia( most_important == "I'm playing with Non-Gamers", non_gamers_kids == "No", hold_grudges == "No" )
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "Survive: Escape from Atlantis" );
+		insert( kom );
+end
+rule "Non-Gamers pytanie czy lubia pociagi"
+	when
+		NieStrategia( most_important == "I'm playing with Non-Gamers", non_gamers_kids == "No", hold_grudges == "Yes", trains == null )
+		not PytanieGUI()
+	then
+		PytanieGUI pytanie = new PytanieGUI();
+		pytanie.setTresc( "Do they like trains?" );
+		java.util.List listaOpcji = new java.util.ArrayList();
+		listaOpcji.add( "Yes" );
+		listaOpcji.add( "No" );
+		pytanie.setOpcje( listaOpcji );
+		insert( pytanie );
+end
+rule "Odp Non-Gamers pociagi"
+	when
+		$p : NieStrategia( most_important == "I'm playing with Non-Gamers", non_gamers_kids == "No", hold_grudges == "Yes", trains == null )
+		$q : PytanieGUI( wybranaOpcja != null )
+	then
+		modify( $p ) {
+			setTrains( $q.getWybranaOpcja() )
+		};
+		retract( $q );
+end
+rule "Non-Gamers rekomendacja Ticket to Ride"
+	when
+		NieStrategia( most_important == "I'm playing with Non-Gamers", non_gamers_kids == "No", hold_grudges == "Yes", trains == "Yes" )
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "Ticket to Ride" );
+		insert( kom );
+end
+rule "Non-Gamers pytanie o dice"
+	when
+		NieStrategia( most_important == "I'm playing with Non-Gamers", non_gamers_kids == "No", hold_grudges == "Yes", trains == "No", dice == null )
+		not PytanieGUI()
+	then
+		PytanieGUI pytanie = new PytanieGUI();
+		pytanie.setTresc( "How about rolling lots of dice?" );
+		java.util.List listaOpcji = new java.util.ArrayList();
+		listaOpcji.add( "Luck, be a lady!" );
+		listaOpcji.add( "Pure strategy, please" );
+		pytanie.setOpcje( listaOpcji );
+		insert( pytanie );
+end
+rule "Odp Non-Gamers dice"
+	when
+		$p : NieStrategia( most_important == "I'm playing with Non-Gamers", non_gamers_kids == "No", hold_grudges == "Yes", trains == "No", dice == null )
+		$q : PytanieGUI( wybranaOpcja != null )
+	then
+		modify( $p ) {
+			setDice( $q.getWybranaOpcja() )
+		};
+		retract( $q );
+end
+rule "Non-Gamers rekomendacja Carcassonne"
+	when
+		NieStrategia( most_important == "I'm playing with Non-Gamers", non_gamers_kids == "No", hold_grudges == "Yes", trains == "No", dice == "Pure strategy, please" )
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "Carcassonne" );
+		insert( kom );
+end
+rule "Non-Gamers pytanie o negocjacje"
+	when
+		NieStrategia( most_important == "I'm playing with Non-Gamers", non_gamers_kids == "No", hold_grudges == "Yes", trains == "No", dice == "Luck, be a lady!", negotiation == null )
+		not PytanieGUI()
+	then
+		PytanieGUI pytanie = new PytanieGUI();
+		pytanie.setTresc( "And negotiation?" );
+		java.util.List listaOpcji = new java.util.ArrayList();
+		listaOpcji.add( "I love negotiating and trading" );
+		listaOpcji.add( "No, I'd rather do my own thing" );
+		pytanie.setOpcje( listaOpcji );
+		insert( pytanie );
+end
+rule "Odp Non-Gamers negocjacje"
+	when
+		$p : NieStrategia( most_important == "I'm playing with Non-Gamers", non_gamers_kids == "No", hold_grudges == "Yes", trains == "No", dice == "Luck, be a lady!", negotiation == null )
+		$q : PytanieGUI( wybranaOpcja != null )
+	then
+		modify( $p ) {
+			setNegotiation( $q.getWybranaOpcja() )
+		};
+		retract( $q );
+end
+rule "Non-Gamers rekomendacja Settlers of Catan"
+	when
+		NieStrategia( most_important == "I'm playing with Non-Gamers", non_gamers_kids == "No", hold_grudges == "Yes", trains == "No", dice == "Luck, be a lady!", negotiation == "I love negotiating and trading" )
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "Settlers of Catan" );
+		insert( kom );
+end
+rule "Non-Gamers rekomendacja Stone Age"
+	when
+		NieStrategia( most_important == "I'm playing with Non-Gamers", non_gamers_kids == "No", hold_grudges == "Yes", trains == "No", dice == "Luck, be a lady!", negotiation == "No, I'd rather do my own thing" )
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "Stone Age" );
+		insert( kom );
 end
 
 
