@@ -9,10 +9,10 @@ Drools: 7.46.0
 
 ## Uruchamianie w Eclipse
 
-Projekt zawiera zależności Drools 7.46.0 w `lib/drools-7.46/` i nie wymaga Maven ani lokalnego Eclipse runtime `DROOLS/Drools`.
+Projekt zawiera zależności Drools 7.46.0 w `lib/drools-7.46/` - inaczej nie chciało zadziałać :(
 
 1. Zaimportuj katalog repozytorium przez **File > Import > General > Existing Projects into Workspace**.
-2. W `Java Build Path` projektu ustaw JDK 11 jako JavaSE-11.
+2. Ustaw JDK na 11.
 3. Uruchom aplikację  **Run As > Java Application**
 
 
