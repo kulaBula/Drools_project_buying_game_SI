@@ -565,7 +565,7 @@ rule "Odp battlestar galactica epic"
         };
         retract( $q );
 end
-rule "battlestar galactica epic all day "
+rule "battlestar galactica epic all day"
 	when 
 		ScienceFiction( star_wars == "No", star_wars_pew == null, star_trek == "No", battlestar_galactica == "No", eeee=="Of course!", epic == "We've got all day" )
 	then 
@@ -574,7 +574,7 @@ rule "battlestar galactica epic all day "
         kom.setTresc( "Twilight Imperium: 3rd Edition");
         insert( kom );
 end
-rule "battlestar galactica epic work night "
+rule "battlestar galactica epic work night"
 	when 
 		ScienceFiction( star_wars == "No", star_wars_pew == null, star_trek == "No", battlestar_galactica == "No", eeee=="Of course!", epic == "It's a work night..." )
 	then 
@@ -584,7 +584,7 @@ rule "battlestar galactica epic work night "
         insert( kom );
 end
 // Strategia->battlestar galactica eeee=="That's not right!" czyli w dół drzewka strategia
-rule "battlestar galactica alien_race pytanie "
+rule "battlestar galactica alien_race pytanie"
 	when 
 		ScienceFiction( star_wars == "No", star_trek == "No", battlestar_galactica == "No", eeee=="That's not right!", alien_race==null )
 	then 
@@ -607,7 +607,7 @@ rule "Odp battlestar galactica alien race"
         retract( $q );
 end
 //Strategia->battlestar galactica alien race "That sounds fun"
-rule "battlestar galactica battle_in pytanie "
+rule "battlestar galactica battle_in pytanie"
 	when 
 		ScienceFiction( star_wars == "No", star_trek == "No", battlestar_galactica == "No", eeee=="That's not right!", alien_race=="That sounds fun", battle_in == null )
 	then 
@@ -630,7 +630,7 @@ rule "Odp battlestar galactica battle in"
         };
         retract( $q );
 end
-rule "battlestar galactica battle in space "
+rule "battlestar galactica battle in space"
 	when 
 		ScienceFiction( battlestar_galactica == "No", eeee == "That's not right!", alien_race == "That sounds fun", battle_in == "In Space" )
 	then 
@@ -639,7 +639,7 @@ rule "battlestar galactica battle in space "
         kom.setTresc( "Cosmic Encounter");
         insert( kom );
 end
-rule "battlestar galactica battle for galactic center "
+rule "battlestar galactica battle for galactic center"
 	when 
 		ScienceFiction( battlestar_galactica == "No", eeee == "That's not right!", alien_race == "That sounds fun", battle_in == "For The Galactic Center" )
 	then 
@@ -648,7 +648,7 @@ rule "battlestar galactica battle for galactic center "
         kom.setTresc( "Rex: Final Days of an Empire");
         insert( kom );
 end
-rule "battlestar galactica battle for earth "
+rule "battlestar galactica battle for earth"
 	when 
 		ScienceFiction( battlestar_galactica == "No", eeee=="That's not right!", alien_race == "That sounds fun", battle_in == "For Earth!" )
 	then 
@@ -658,7 +658,7 @@ rule "battlestar galactica battle for earth "
         insert( kom );
 end
 //Strategia->battlestar galactica alien race "Maybe not"
-rule "battlestar galactica card_game pytanie "
+rule "battlestar galactica card_game pytanie"
 	when 
 		ScienceFiction( battlestar_galactica == "No", eeee=="That's not right!", alien_race=="Maybe not", card_game ==null )
 	then 
@@ -753,7 +753,7 @@ rule "battlestar galactica card_game works deck living card game no"
 end
 
 //Strategia->battlestar galactica->alien_race maybe not-> card game boards
-rule "battlestar galactica card_game bords "
+rule "battlestar galactica card_game bords"
 	when 
 		ScienceFiction( battlestar_galactica == "No", eeee=="That's not right!", alien_race=="Maybe not", card_game =="I like my boards" , what_i_will_be == null)
 	then 
@@ -795,7 +795,7 @@ rule "battlestar galactica card_game works what i will be galactic corporation"
         kom.setTresc( "Phantom League");
         insert( kom );
 end
-rule "battlestar galactica space_crew pytanie "
+rule "battlestar galactica space_crew pytanie"
 	when 
 		ScienceFiction( battlestar_galactica == "No", eeee == "That's not right!", alien_race == "Maybe not", card_game == "I like my boards", what_i_will_be == "Space Crew on a Mission", space_crew == null )
 	then 
@@ -836,7 +836,7 @@ rule "battlestar galactica space_crew dexterity"
         insert( kom );
 end
 //Merchant
-rule "battlestar galactica merchant pytanie "
+rule "battlestar galactica merchant pytanie"
 	when 
 		ScienceFiction( battlestar_galactica == "No", eeee == "That's not right!", alien_race == "Maybe not", card_game == "I like my boards", what_i_will_be == "Merchant", merchant == null )
 	then 
@@ -1545,7 +1545,7 @@ rule "Odp Fantasy obrona zamku"
 end
 rule "Fantasy pytanie o styl obrony zamku"
 	when
-		Fantasy( dungeon_crawl == "No", manage_dungeon == "No", questing == "No", deckbuilders == "No", lotr_fan == "No", castle_defense == "Sounds fun! ", castle_defense_style == null )
+		Fantasy( dungeon_crawl == "No", manage_dungeon == "No", questing == "No", deckbuilders == "No", lotr_fan == "No", castle_defense == "Sounds fun!", castle_defense_style == null )
 		not PytanieGUI()
 	then
 		PytanieGUI pytanie = new PytanieGUI();
@@ -1558,7 +1558,7 @@ rule "Fantasy pytanie o styl obrony zamku"
 end
 rule "Odp Fantasy styl obrony zamku"
 	when
-		$p : Fantasy( dungeon_crawl == "No", manage_dungeon == "No", questing == "No", deckbuilders == "No", lotr_fan == "No", castle_defense == "Sounds fun! ", castle_defense_style == null )
+		$p : Fantasy( dungeon_crawl == "No", manage_dungeon == "No", questing == "No", deckbuilders == "No", lotr_fan == "No", castle_defense == "Sounds fun!", castle_defense_style == null )
 		$q : PytanieGUI( wybranaOpcja != null )
 	then
 		modify( $p ) {
@@ -1568,7 +1568,7 @@ rule "Odp Fantasy styl obrony zamku"
 end
 rule "Fantasy rekomendacja Dragon Rampage"
 	when
-		Fantasy( dungeon_crawl == "No", manage_dungeon == "No", questing == "No", deckbuilders == "No", lotr_fan == "No", castle_defense == "Sounds fun! ", castle_defense_style == "Competitive" )
+		Fantasy( dungeon_crawl == "No", manage_dungeon == "No", questing == "No", deckbuilders == "No", lotr_fan == "No", castle_defense == "Sounds fun!", castle_defense_style == "Competitive" )
 		not KomunikatGUI()
 	then
 		KomunikatGUI kom = new KomunikatGUI();
@@ -1578,7 +1578,7 @@ rule "Fantasy rekomendacja Dragon Rampage"
 end
 rule "Fantasy rekomendacja Castle Panic"
 	when
-		Fantasy( dungeon_crawl == "No", manage_dungeon == "No", questing == "No", deckbuilders == "No", lotr_fan == "No", castle_defense == "Sounds fun! ", castle_defense_style == "Cooperative" )
+		Fantasy( dungeon_crawl == "No", manage_dungeon == "No", questing == "No", deckbuilders == "No", lotr_fan == "No", castle_defense == "Sounds fun!", castle_defense_style == "Cooperative" )
 		not KomunikatGUI()
 	then
 		KomunikatGUI kom = new KomunikatGUI();
@@ -1851,7 +1851,7 @@ rule "Fantasy rekomendacja Tales of the Arabian Nights"
 end
 rule "Fantasy rekomendacja Talisman"
 	when
-		Fantasy( dungeon_crawl == "No", manage_dungeon == "No", questing == "Yes", questing_style == "Competitive", random_events == "No, it's the experience tha counts", strategy_matters == "Not as much as combat!", storytelling == null )
+		Fantasy( dungeon_crawl == "No", manage_dungeon == "No", questing == "Yes", questing_style == "Competitive", random_events == "No, it's the experience tha counts", strategy_matters == "Not as much as combat", storytelling == null )
 		not PytanieGUI()
 	then
 		KomunikatGUI kom = new KomunikatGUI();
