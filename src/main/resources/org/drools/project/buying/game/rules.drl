@@ -58,6 +58,11 @@ declare Horror
 end
 declare NieStrategia
 	most_important : String
+	ticket_to_ride: String
+	customise_difficulty: String
+	how_much_time: String
+	explorer_builder: String
+	rewrite_history: String
 	non_gamers_kids : String
 	animals : String
 	attention_span : String
@@ -67,6 +72,26 @@ declare NieStrategia
 	trains : String
 	dice : String
 	negotiation : String
+	route_network : String
+	technology_trees : String
+	complexity : String
+	//world_map : String
+	civilization_building : String
+	world_map_choice : String
+	cooperative_game : String
+	cooperative_players : String
+	cooperative_difficulty : String
+	//cooperative_duration : String
+	trains_infrastructure : String
+	//train_complexity : String
+	train_variant : String
+	stock_market : String
+	classic_modern : String
+	classic_format : String
+	deck_tableau : String
+	modern_twist : String
+	empire_magic : String
+	board_scale : String
 end
 declare GraWojenna
 	player_count : String
@@ -79,7 +104,7 @@ declare GraWojenna
 	world_war_ii : String
 	combat_style : String
 	modern_warfare : String
-	real_wars : String
+	//real_wars : String
 	war_setting : String
 	alt_history_scale : String
 	science_fiction_style : String
@@ -737,8 +762,8 @@ rule "battlestar galactica card_game bords "
         java.util.List listaOpcji = new java.util.ArrayList();
         listaOpcji.add( "Athlete" );
         listaOpcji.add( "Galactic Corporation" );
-        listaOpcji.add( "Space Crew on a Mission" ); //TU PYTANIE
-        listaOpcji.add( "Merchant" ); //TU PYTANIE
+        listaOpcji.add( "Space Crew on a Mission" ); 
+        listaOpcji.add( "Merchant" ); 
         pytanie.setOpcje( listaOpcji );
         insert( pytanie );
 end
@@ -1764,7 +1789,7 @@ rule "Fantasy pytanie o random events"
 		not PytanieGUI()
 	then
 		PytanieGUI pytanie = new PytanieGUI();
-		pytanie.setTresc( "Mind getting trounced by random events?" ); //POPRAWKA
+		pytanie.setTresc( "Mind getting trounced by random events?" );
 		java.util.List listaOpcji = new java.util.ArrayList();
 		listaOpcji.add( "Yes, strategy matters" ); 
 		listaOpcji.add( "No, it's the experience tha counts" ); 
@@ -1852,7 +1877,7 @@ rule "Strategia bez tematu pytanie o priorytet"
 		PytanieGUI pytanie = new PytanieGUI();
 		pytanie.setTresc( "What's most important to you?" );
 		java.util.List listaOpcji = new java.util.ArrayList();
-		listaOpcji.add( "Give me good mechanics over theme" ); // TODO: Gałąź do zrobienia!
+		listaOpcji.add( "Give me good mechanics over theme" );
 		listaOpcji.add( "I'm playing with Non-Gamers" );
 		pytanie.setOpcje( listaOpcji );
 		insert( pytanie );
@@ -1867,6 +1892,737 @@ rule "Odp Strategia bez tematu priorytet"
 		};
 		retract( $q );
 end
+rule "Mechanics route or network question"
+	when
+		NieStrategia( most_important == "Give me good mechanics over theme", route_network == null )
+		not PytanieGUI()
+	then
+		PytanieGUI pytanie = new PytanieGUI();
+		pytanie.setTresc( "Do you want a route- or network-building game?" );
+		java.util.List listaOpcji = new java.util.ArrayList();
+		listaOpcji.add( "Trains & infrastructure? Sure!" );
+		listaOpcji.add( "Not really" );
+		pytanie.setOpcje( listaOpcji );
+		insert( pytanie );
+end
+rule "Mechanics route or network answer"
+	when
+		$p : NieStrategia( most_important == "Give me good mechanics over theme", route_network == null )
+		$q : PytanieGUI( wybranaOpcja != null )
+	then
+		modify( $p ) { setRoute_network( $q.getWybranaOpcja() ) };
+		retract( $q );
+end
+rule "Mechanics trains complexity question"
+	when
+		NieStrategia( most_important == "Give me good mechanics over theme", route_network == "Trains & infrastructure? Sure!", trains_infrastructure == null )
+		not PytanieGUI()
+	then
+		PytanieGUI pytanie = new PytanieGUI();
+		pytanie.setTresc( "What level of complexity can your group handle?" );
+		java.util.List listaOpcji = new java.util.ArrayList();
+		listaOpcji.add( "Low" );
+		listaOpcji.add( "Medium" );
+		listaOpcji.add( "Heavy" );
+		pytanie.setOpcje( listaOpcji );
+		insert( pytanie );
+end
+rule "Mechanics trains complexity answer"
+	when
+		$p : NieStrategia( most_important == "Give me good mechanics over theme", route_network == "Trains & infrastructure? Sure!", trains_infrastructure == null )
+		$q : PytanieGUI( wybranaOpcja != null )
+	then
+		modify( $p ) { setTrains_infrastructure( $q.getWybranaOpcja() ) };
+		retract( $q );
+end
+rule "Mechanics trains low question"
+	when
+		NieStrategia( most_important == "Give me good mechanics over theme", route_network == "Trains & infrastructure? Sure!", trains_infrastructure == "Low", ticket_to_ride == null )
+		not PytanieGUI()
+	then
+		PytanieGUI pytanie = new PytanieGUI();
+		pytanie.setTresc( "Have you played Ticket to Ride?" );
+		java.util.List listaOpcji = new java.util.ArrayList();
+		listaOpcji.add( "Not yet" );
+		listaOpcji.add( "Yes. What else is out there?" );
+		pytanie.setOpcje( listaOpcji );
+		insert( pytanie );
+end
+rule "Mechanics trains low answer"
+	when
+		$p : NieStrategia( most_important == "Give me good mechanics over theme", route_network == "Trains & infrastructure? Sure!", trains_infrastructure == "Low", ticket_to_ride == null )
+		$q : PytanieGUI( wybranaOpcja != null )
+	then
+		modify( $p ) { setTicket_to_ride( $q.getWybranaOpcja() ) };
+		retract( $q );
+end
+rule "Mechanics Ticket to Ride"
+	when
+		NieStrategia( most_important == "Give me good mechanics over theme", route_network == "Trains & infrastructure? Sure!", trains_infrastructure == "Low", ticket_to_ride == "Not yet" )
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "Ticket to Ride" );
+		insert( kom );
+end
+rule "Mechanics Chicago Express"
+	when
+		NieStrategia( most_important == "Give me good mechanics over theme", route_network == "Trains & infrastructure? Sure!", trains_infrastructure == "Low", ticket_to_ride == "Yes. What else is out there?" )
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "Chicago Express" );
+		insert( kom );
+end
+rule "Mechanics trains medium question"
+	when
+		NieStrategia( most_important == "Give me good mechanics over theme", route_network == "Trains & infrastructure? Sure!", trains_infrastructure == "Medium", customise_difficulty == null )
+		not PytanieGUI()
+	then
+		PytanieGUI pytanie = new PytanieGUI();
+		pytanie.setTresc( "Want to be able to customise difficulty?" );
+		java.util.List listaOpcji = new java.util.ArrayList();
+		listaOpcji.add( "Yes" );
+		listaOpcji.add( "No" );
+		pytanie.setOpcje( listaOpcji );
+		insert( pytanie );
+end
+rule "Mechanics trains medium answer"
+	when
+		$p : NieStrategia( most_important == "Give me good mechanics over theme", route_network == "Trains & infrastructure? Sure!", trains_infrastructure == "Medium", customise_difficulty == null )
+		$q : PytanieGUI( wybranaOpcja != null )
+	then
+		modify( $p ) { setCustomise_difficulty( $q.getWybranaOpcja() ) };
+		retract( $q );
+end
+rule "Mechanics Steam Rails to Riches"
+	when
+		NieStrategia( most_important == "Give me good mechanics over theme", route_network == "Trains & infrastructure? Sure!", trains_infrastructure == "Medium", customise_difficulty == "Yes" )
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "Steam: Rails to Riches" );
+		insert( kom );
+end
+rule "Mechanics Thurn and Taxis"
+	when
+		NieStrategia( most_important == "Give me good mechanics over theme", route_network == "Trains & infrastructure? Sure!", trains_infrastructure == "Medium", customise_difficulty == "No" )
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "Thurn & Taxis" );
+		insert( kom );
+end
+rule "Mechanics heavy trains question"
+	when
+		NieStrategia( most_important == "Give me good mechanics over theme", route_network == "Trains & infrastructure? Sure!", trains_infrastructure == "Heavy", train_variant == null )
+		not PytanieGUI()
+	then
+		PytanieGUI pytanie = new PytanieGUI();
+		pytanie.setTresc( "Trains or Infrastructure?" );
+		java.util.List listaOpcji = new java.util.ArrayList();
+		listaOpcji.add( "Infrastructure" );
+		listaOpcji.add( "Trains" );
+		pytanie.setOpcje( listaOpcji );
+		insert( pytanie );
+end
+rule "Mechanics heavy trains answer"
+	when
+		$p : NieStrategia( most_important == "Give me good mechanics over theme", route_network == "Trains & infrastructure? Sure!", trains_infrastructure == "Heavy", train_variant == null )
+		$q : PytanieGUI( wybranaOpcja != null )
+	then
+		modify( $p ) { setTrain_variant( $q.getWybranaOpcja() ) };
+		retract( $q );
+end
+rule "Mechanics Power Grid"
+	when
+		NieStrategia( most_important == "Give me good mechanics over theme", route_network == "Trains & infrastructure? Sure!", trains_infrastructure == "Heavy", train_variant == "Infrastructure" )
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "Power Grid" );
+		insert( kom );
+end
+rule "Mechanics stock market question"
+	when
+		NieStrategia( most_important == "Give me good mechanics over theme", route_network == "Trains & infrastructure? Sure!", trains_infrastructure == "Heavy", train_variant == "Trains", stock_market == null )
+		not PytanieGUI()
+	then
+		PytanieGUI pytanie = new PytanieGUI();
+		pytanie.setTresc( "Want to play the stock market?" );
+		java.util.List listaOpcji = new java.util.ArrayList();
+		listaOpcji.add( "Yes" );
+		listaOpcji.add( "No" );
+		pytanie.setOpcje( listaOpcji );
+		insert( pytanie );
+end
+rule "Mechanics stock market answer"
+	when
+		$p : NieStrategia( most_important == "Give me good mechanics over theme", route_network == "Trains & infrastructure? Sure!", trains_infrastructure == "Heavy", train_variant == "Trains", stock_market == null )
+		$q : PytanieGUI( wybranaOpcja != null )
+	then
+		modify( $p ) { setStock_market( $q.getWybranaOpcja() ) };
+		retract( $q );
+end
+rule "Mechanics 18XX Series"
+	when
+		NieStrategia( most_important == "Give me good mechanics over theme", route_network == "Trains & infrastructure? Sure!", trains_infrastructure == "Heavy", train_variant == "Trains", stock_market == "Yes" )
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "18XX Series" );
+		insert( kom );
+end
+rule "Mechanics Crayon Rails Games"
+	when
+		NieStrategia( most_important == "Give me good mechanics over theme", route_network == "Trains & infrastructure? Sure!", trains_infrastructure == "Heavy", train_variant == "Trains", stock_market == "No" )
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "Crayon Rails Games" );
+		insert( kom );
+end
+rule "Mechanics civilization building"
+	when
+		NieStrategia( most_important == "Give me good mechanics over theme", route_network == "Not really", civilization_building == null )
+		not PytanieGUI()
+	then
+		PytanieGUI pytanie = new PytanieGUI();
+		pytanie.setTresc( "Civilization building, then?" );
+		java.util.List listaOpcji = new java.util.ArrayList();
+		listaOpcji.add( "Yes" );
+		listaOpcji.add( "No" );
+		pytanie.setOpcje( listaOpcji );
+		insert( pytanie );
+end
+rule "Mechanics civilization building answer"
+	when
+		$p : NieStrategia( most_important == "Give me good mechanics over theme", route_network == "Not really", civilization_building == null )
+		$q : PytanieGUI( wybranaOpcja != null )
+	then
+		modify( $p ) { setCivilization_building( $q.getWybranaOpcja() ) };
+		retract( $q );
+end
+rule "Mechanics technology trees"
+	when
+		NieStrategia( most_important == "Give me good mechanics over theme", route_network == "Not really", civilization_building == "Yes", technology_trees == null )
+		not PytanieGUI()
+	then
+		PytanieGUI pytanie = new PytanieGUI();
+		pytanie.setTresc( "Do you want to play with technology trees?" );
+		java.util.List listaOpcji = new java.util.ArrayList();
+		listaOpcji.add( "Yes" );
+		listaOpcji.add( "No" );
+		pytanie.setOpcje( listaOpcji );
+		insert( pytanie );
+end
+rule "Mechanics technology trees answer"
+	when
+		$p : NieStrategia( most_important == "Give me good mechanics over theme", route_network == "Not really", civilization_building == "Yes", technology_trees == null )
+		$q : PytanieGUI( wybranaOpcja != null )
+	then
+		modify( $p ) { setTechnology_trees( $q.getWybranaOpcja() ) };
+		retract( $q );
+end
+rule "Mechanics complexity"
+	when
+		NieStrategia( most_important == "Give me good mechanics over theme", route_network == "Not really", civilization_building == "Yes", technology_trees == "Yes", complexity == null )
+		not PytanieGUI()
+	then
+		PytanieGUI pytanie = new PytanieGUI();
+		pytanie.setTresc( "How complex?" );
+		java.util.List listaOpcji = new java.util.ArrayList();
+		listaOpcji.add( "Pretty Complex" );
+		listaOpcji.add( "Let's keep it simpler" );
+		pytanie.setOpcje( listaOpcji );
+		insert( pytanie );
+end
+rule "Mechanics complexity answer"
+	when
+		$p : NieStrategia( most_important == "Give me good mechanics over theme", route_network == "Not really", civilization_building == "Yes", technology_trees == "Yes", complexity == null )
+		$q : PytanieGUI( wybranaOpcja != null )
+	then
+		modify( $p ) { setComplexity( $q.getWybranaOpcja() ) };
+		retract( $q );
+end
+rule "Mechanics 7 Wonders"
+	when
+		NieStrategia( most_important == "Give me good mechanics over theme", route_network == "Not really", civilization_building == "Yes", technology_trees == "No")
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "7 Wonders" );
+		insert( kom );
+end
+rule "Mechanics Clash of Cultures"
+	when
+		NieStrategia( most_important == "Give me good mechanics over theme", route_network == "Not really", civilization_building == "Yes", technology_trees == "Yes", complexity == "Let's keep it simpler" )
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "Clash of Cultures" );
+		insert( kom );
+end
+rule "Mechanics map question"
+	when
+		NieStrategia( most_important == "Give me good mechanics over theme", route_network == "Not really", civilization_building == "Yes", technology_trees == "Yes", complexity == "Pretty Complex", world_map_choice == null )
+		not PytanieGUI()
+	then
+		PytanieGUI pytanie = new PytanieGUI();
+		pytanie.setTresc( "Want to see your world on a map?" );
+		java.util.List listaOpcji = new java.util.ArrayList();
+		listaOpcji.add( "Yes" );
+		listaOpcji.add( "No" );
+		pytanie.setOpcje( listaOpcji );
+		insert( pytanie );
+end
+rule "Mechanics map answer"
+	when
+		$p : NieStrategia( most_important == "Give me good mechanics over theme", route_network == "Not really", civilization_building == "Yes", technology_trees == "Yes", complexity == "Pretty Complex", world_map_choice == null )
+		$q : PytanieGUI( wybranaOpcja != null )
+	then
+		modify( $p ) { setWorld_map_choice( $q.getWybranaOpcja() ) };
+		retract( $q );
+end
+rule "Mechanics Sid Meier"
+	when
+		NieStrategia( most_important == "Give me good mechanics over theme", route_network == "Not really", civilization_building == "Yes", technology_trees == "Yes", complexity == "Pretty Complex", world_map_choice == "Yes" )
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "Sid Meier's Civilization: The Board Game" );
+		insert( kom );
+end
+rule "Mechanics Through the Ages"
+	when
+		NieStrategia( most_important == "Give me good mechanics over theme", route_network == "Not really", civilization_building == "Yes", technology_trees == "Yes", complexity == "Pretty Complex", world_map_choice == "No" )
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "Through the Ages: A Story of Civilization" );
+		insert( kom );
+end
+rule "Mechanics cooperative question"
+	when
+		NieStrategia( most_important == "Give me good mechanics over theme", route_network == "Not really", civilization_building == "No", cooperative_game == null )
+		not PytanieGUI()
+	then
+		PytanieGUI pytanie = new PytanieGUI();
+		pytanie.setTresc( "A cooperative game?" );
+		java.util.List listaOpcji = new java.util.ArrayList();
+		listaOpcji.add( "Yes, completly" );
+		listaOpcji.add( "Everybody's on their own" );
+		pytanie.setOpcje( listaOpcji );
+		insert( pytanie );
+end
+rule "Mechanics cooperative answer"
+	when
+		$p : NieStrategia( most_important == "Give me good mechanics over theme", route_network == "Not really", civilization_building == "No", cooperative_game == null )
+		$q : PytanieGUI( wybranaOpcja != null )
+	then
+		modify( $p ) { setCooperative_game( $q.getWybranaOpcja() ) };
+		retract( $q );
+end
+rule "Mechanics cooperative players"
+	when
+		NieStrategia( most_important == "Give me good mechanics over theme", route_network == "Not really", civilization_building == "No", cooperative_game == "Everybody's on their own", cooperative_players == null )
+		not PytanieGUI()
+	then
+		PytanieGUI pytanie = new PytanieGUI();
+		pytanie.setTresc( "More than 2 players?" );
+		java.util.List listaOpcji = new java.util.ArrayList();
+		listaOpcji.add( "Yes" );
+		listaOpcji.add( "No" );
+		pytanie.setOpcje( listaOpcji );
+		insert( pytanie );
+end
+rule "Mechanics cooperative players answer"
+	when
+		$p : NieStrategia( most_important == "Give me good mechanics over theme", route_network == "Not really", civilization_building == "No", cooperative_game == "Everybody's on their own", cooperative_players == null )
+		$q : PytanieGUI( wybranaOpcja != null )
+	then
+		modify( $p ) { setCooperative_players( $q.getWybranaOpcja() ) };
+		retract( $q );
+end
+rule "Mechanics classics or modern question"
+	when
+		NieStrategia( most_important == "Give me good mechanics over theme", route_network == "Not really", civilization_building == "No", cooperative_game == "Everybody's on their own", cooperative_players == "Yes", classic_modern == null )
+		not PytanieGUI()
+	then
+		PytanieGUI pytanie = new PytanieGUI();
+		pytanie.setTresc( "Do you prefer classic or modern designs?" );
+		java.util.List listaOpcji = new java.util.ArrayList();
+		listaOpcji.add( "No, classics are classics for a reason" );
+		listaOpcji.add( "Yes, we've gotten better at designing" );
+		pytanie.setOpcje( listaOpcji );
+		insert( pytanie );
+end
+rule "Mechanics classics or modern answer"
+	when
+		$p : NieStrategia( most_important == "Give me good mechanics over theme", route_network == "Not really", civilization_building == "No", cooperative_game == "Everybody's on their own", cooperative_players == "Yes", classic_modern == null )
+		$q : PytanieGUI( wybranaOpcja != null )
+	then
+		modify( $p ) { setClassic_modern( $q.getWybranaOpcja() ) };
+		retract( $q );
+end
+rule "Mechanics classic board or card question"
+	when
+		NieStrategia( most_important == "Give me good mechanics over theme", route_network == "Not really", civilization_building == "No", cooperative_game == "Everybody's on their own", cooperative_players == "Yes", classic_modern == "No, classics are classics for a reason", classic_format == null )
+		not PytanieGUI()
+	then
+		PytanieGUI pytanie = new PytanieGUI();
+		pytanie.setTresc( "Classic board or card games?" );
+		java.util.List listaOpcji = new java.util.ArrayList();
+		listaOpcji.add( "Shuffling is fun!" );
+		listaOpcji.add( "Boards are a must!" );
+		pytanie.setOpcje( listaOpcji );
+		insert( pytanie );
+end
+rule "Mechanics classic board or card answer"
+	when
+		$p : NieStrategia( most_important == "Give me good mechanics over theme", route_network == "Not really", civilization_building == "No", cooperative_game == "Everybody's on their own", cooperative_players == "Yes", classic_modern == "No, classics are classics for a reason", classic_format == null )
+		$q : PytanieGUI( wybranaOpcja != null )
+	then
+		modify( $p ) { setClassic_format( $q.getWybranaOpcja() ) };
+		retract( $q );
+end
+rule "Mechanics deck or tableau question"
+	when
+		NieStrategia( most_important == "Give me good mechanics over theme", route_network == "Not really", civilization_building == "No", cooperative_game == "Everybody's on their own", cooperative_players == "Yes", classic_modern == "No, classics are classics for a reason", classic_format == "Shuffling is fun!", deck_tableau == null )
+		not PytanieGUI()
+	then
+		PytanieGUI pytanie = new PytanieGUI();
+		pytanie.setTresc( "Want to build your own deck?" );
+		java.util.List listaOpcji = new java.util.ArrayList();
+		listaOpcji.add( "Yes" );
+		listaOpcji.add( "I'd rather build a tableau" );
+		pytanie.setOpcje( listaOpcji );
+		insert( pytanie );
+end
+rule "Mechanics deck or tableau answer"
+	when
+		$p : NieStrategia( most_important == "Give me good mechanics over theme", route_network == "Not really", civilization_building == "No", cooperative_game == "Everybody's on their own", cooperative_players == "Yes", classic_modern == "No, classics are classics for a reason", classic_format == "Shuffling is fun!", deck_tableau == null )
+		$q : PytanieGUI( wybranaOpcja != null )
+	then
+		modify( $p ) { setDeck_tableau( $q.getWybranaOpcja() ) };
+		retract( $q );
+end
+rule "Mechanics Dominion"
+	when
+		NieStrategia( most_important == "Give me good mechanics over theme", route_network == "Not really", civilization_building == "No", cooperative_game == "Everybody's on their own", cooperative_players == "Yes", classic_modern == "No, classics are classics for a reason", classic_format == "Shuffling is fun!", deck_tableau == "Yes" )
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "Dominion" );
+		insert( kom );
+end
+rule "Mechanics Saint Petersburg"
+	when
+		NieStrategia( most_important == "Give me good mechanics over theme", route_network == "Not really", civilization_building == "No", cooperative_game == "Everybody's on their own", cooperative_players == "Yes", classic_modern == "No, classics are classics for a reason", classic_format == "Shuffling is fun!", deck_tableau == "I'd rather build a tableau" )
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "St. Petersburg" );
+		insert( kom );
+end
+rule "Mechanics board scale question"
+	when
+		NieStrategia( most_important == "Give me good mechanics over theme", route_network == "Not really", civilization_building == "No", cooperative_game == "Everybody's on their own", cooperative_players == "Yes", classic_modern == "No, classics are classics for a reason", classic_format == "Boards are a must!", board_scale == null )
+		not PytanieGUI()
+	then
+		PytanieGUI pytanie = new PytanieGUI();
+		pytanie.setTresc( "Developing on a small or grand scale?" );
+		java.util.List listaOpcji = new java.util.ArrayList();
+		listaOpcji.add( "I just want a bit of land" );
+		listaOpcji.add( "Build me a nation!" );
+		pytanie.setOpcje( listaOpcji );
+		insert( pytanie );
+end
+rule "Mechanics board scale answer"
+	when
+		$p : NieStrategia( most_important == "Give me good mechanics over theme", route_network == "Not really", civilization_building == "No", cooperative_game == "Everybody's on their own", cooperative_players == "Yes", classic_modern == "No, classics are classics for a reason", classic_format == "Boards are a must!", board_scale == null )
+		$q : PytanieGUI( wybranaOpcja != null )
+	then
+		modify( $p ) { setBoard_scale( $q.getWybranaOpcja() ) };
+		retract( $q );
+end
+rule "Mechanics Puerto Rico"
+	when
+		NieStrategia( most_important == "Give me good mechanics over theme", route_network == "Not really", civilization_building == "No", cooperative_game == "Everybody's on their own", cooperative_players == "Yes", classic_modern == "No, classics are classics for a reason", classic_format == "Boards are a must!", board_scale == "Build me a nation!" )
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "Puerto Rico" );
+		insert( kom );
+end
+rule "Mechanics Agricola"
+	when
+		NieStrategia( most_important == "Give me good mechanics over theme", route_network == "Not really", civilization_building == "No", cooperative_game == "Everybody's on their own", cooperative_players == "Yes", classic_modern == "No, classics are classics for a reason", classic_format == "Boards are a must!", board_scale == "I just want a bit of land" )
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "Agricola" );
+		insert( kom );
+end
+rule "Mechanics modern twist question"
+	when
+		NieStrategia( most_important == "Give me good mechanics over theme", route_network == "Not really", civilization_building == "No", cooperative_game == "Everybody's on their own", cooperative_players == "Yes", classic_modern == "Yes, we've gotten better at designing", modern_twist == null )
+		not PytanieGUI()
+	then
+		PytanieGUI pytanie = new PytanieGUI();
+		pytanie.setTresc( "Maybe a new twist on worker placement?" );
+		java.util.List listaOpcji = new java.util.ArrayList();
+		listaOpcji.add( "Yes" );
+		listaOpcji.add( "No" );
+		pytanie.setOpcje( listaOpcji );
+		insert( pytanie );
+end
+rule "Mechanics modern twist answer"
+	when
+		$p : NieStrategia( most_important == "Give me good mechanics over theme", route_network == "Not really", civilization_building == "No", cooperative_game == "Everybody's on their own", cooperative_players == "Yes", classic_modern == "Yes, we've gotten better at designing", modern_twist == null )
+		$q : PytanieGUI( wybranaOpcja != null )
+	then
+		modify( $p ) { setModern_twist( $q.getWybranaOpcja() ) };
+		retract( $q );
+end
+rule "Mechanics Tzolk'in"
+	when
+		NieStrategia( most_important == "Give me good mechanics over theme", route_network == "Not really", civilization_building == "No", cooperative_game == "Everybody's on their own", cooperative_players == "Yes", classic_modern == "Yes, we've gotten better at designing", modern_twist == "Yes" )
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "Tzolk'in: The Mayan Calendar" );
+		insert( kom );
+end
+rule "Mechanics empire or magic question"
+	when
+		NieStrategia( most_important == "Give me good mechanics over theme", route_network == "Not really", civilization_building == "No", cooperative_game == "Everybody's on their own", cooperative_players == "Yes", classic_modern == "Yes, we've gotten better at designing", modern_twist == "No", empire_magic == null )
+		not PytanieGUI()
+	then
+		PytanieGUI pytanie = new PytanieGUI();
+		pytanie.setTresc( "Building an empire, or working magic?" );
+		java.util.List listaOpcji = new java.util.ArrayList();
+		listaOpcji.add( "Empire!" );
+		listaOpcji.add( "Magic!" );
+		pytanie.setOpcje( listaOpcji );
+		insert( pytanie );
+end
+rule "Mechanics empire or magic answer"
+	when
+		$p : NieStrategia( most_important == "Give me good mechanics over theme", route_network == "Not really", civilization_building == "No", cooperative_game == "Everybody's on their own", cooperative_players == "Yes", classic_modern == "Yes, we've gotten better at designing", modern_twist == "No", empire_magic == null )
+		$q : PytanieGUI( wybranaOpcja != null )
+	then
+		modify( $p ) { setEmpire_magic( $q.getWybranaOpcja() ) };
+		retract( $q );
+end
+rule "Mechanics Seasons"
+	when
+		NieStrategia( most_important == "Give me good mechanics over theme", route_network == "Not really", civilization_building == "No", cooperative_game == "Everybody's on their own", cooperative_players == "Yes", classic_modern == "Yes, we've gotten better at designing", modern_twist == "No", empire_magic == "Magic!" )
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "Seasons" );
+		insert( kom );
+end
+rule "Mechanics Kingdom Builder"
+	when
+		NieStrategia( most_important == "Give me good mechanics over theme", route_network == "Not really", civilization_building == "No", cooperative_game == "Everybody's on their own", cooperative_players == "Yes", classic_modern == "Yes, we've gotten better at designing", modern_twist == "No", empire_magic == "Empire!" )
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "Kingdom Builder" );
+		insert( kom );
+end
+//not cooperative -> not more than 2 players
+rule "Mechanics how much time do you have pyyanie"
+	when
+		NieStrategia( most_important == "Give me good mechanics over theme", route_network == "Not really", civilization_building == "No", cooperative_game == "Everybody's on their own", cooperative_players == "No", how_much_time == null )
+		not PytanieGUI()
+	then
+		PytanieGUI pytanie = new PytanieGUI();
+		pytanie.setTresc( "How long do you have?" );
+		java.util.List listaOpcji = new java.util.ArrayList();
+		listaOpcji.add( "30 minutes or less" );
+		listaOpcji.add( "At least an hour" );
+		pytanie.setOpcje( listaOpcji );
+		insert( pytanie );
+end
+rule "Mechanics how_long answer"
+	when
+		$p : NieStrategia( most_important == "Give me good mechanics over theme", route_network == "Not really", civilization_building == "No", cooperative_game == "Everybody's on their own", cooperative_players == "No", how_much_time==null )
+		$q : PytanieGUI( wybranaOpcja != null )
+	then
+		modify( $p ) { setHow_much_time( $q.getWybranaOpcja() ) };
+		retract( $q );
+end
+rule "Mechanics less than 30min"
+	when
+		NieStrategia( most_important == "Give me good mechanics over theme", route_network == "Not really", civilization_building == "No", cooperative_game == "Everybody's on their own", cooperative_players == "No", how_much_time == "30 minutes or less", explorer_builder == null )
+		not PytanieGUI()
+	then
+		PytanieGUI pytanie = new PytanieGUI();
+		pytanie.setTresc( "Are you an explorer or a builder?" );
+		java.util.List listaOpcji = new java.util.ArrayList();
+		listaOpcji.add( "Explorer" );
+		listaOpcji.add( "Builder" );
+		pytanie.setOpcje( listaOpcji );
+		insert( pytanie );
+end
+rule "Mechanics explorer_builder odp"
+	when
+		$p : NieStrategia( most_important == "Give me good mechanics over theme", route_network == "Not really", civilization_building == "No", cooperative_game == "Everybody's on their own", cooperative_players == "No", how_much_time == "30 minutes or less" )
+		$q : PytanieGUI( wybranaOpcja != null )
+	then
+		modify( $p ) { setExplorer_builder( $q.getWybranaOpcja() ) };
+		retract( $q );
+end
+rule "Mechanics rekomendacja Lost Cities"
+	when
+		NieStrategia( explorer_builder == "Explorer" )
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "Lost Cities" );
+		insert( kom );
+end
+rule "Mechanics rekomendacja Agricola: All Creatures Big & Small"
+	when
+		NieStrategia( explorer_builder == "Builder" )
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "Agricola: All Creatures Big & Small" );
+		insert( kom );
+end
+//at least an hour
+rule "Mechanics at least an hour"
+	when
+		NieStrategia( most_important == "Give me good mechanics over theme", route_network == "Not really", civilization_building == "No", cooperative_game == "Everybody's on their own", cooperative_players == "No", how_much_time == "At least an hour", rewrite_history == null )
+		not PytanieGUI()
+	then
+		PytanieGUI pytanie = new PytanieGUI();
+		pytanie.setTresc( "Want to rewrite history?" );
+		java.util.List listaOpcji = new java.util.ArrayList();
+		listaOpcji.add( "Yes - especially the Cold War" );
+		listaOpcji.add( "No I prefer mysteries" );
+		pytanie.setOpcje( listaOpcji );
+		insert( pytanie );
+end
+rule "Mechanics rewrite history odp"
+	when
+		$p : NieStrategia( most_important == "Give me good mechanics over theme", route_network == "Not really", civilization_building == "No", cooperative_game == "Everybody's on their own", cooperative_players == "No", how_much_time == "At least an hour", rewrite_history == null )
+		$q : PytanieGUI( wybranaOpcja != null )
+	then
+		modify( $p ) { setRewrite_history( $q.getWybranaOpcja() ) };
+		retract( $q );
+end
+rule "Mechanics rekomendacja Mr Jack"
+	when
+		NieStrategia( rewrite_history == "No I prefer mysteries" )
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "Mr. Jack" );
+		insert( kom );
+end
+rule "Mechanics rekomendacja Twilight Strugle"
+	when
+		NieStrategia( rewrite_history == "Yes - especially the Cold War" )
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "Twilight Strugle" );
+		insert( kom );
+end
+//not cooperative -> more than 2 players
+
+//Mechanics-> cooperative game yes - difficulty
+rule "Mechanics cooperative difficulty"
+	when
+		NieStrategia( most_important == "Give me good mechanics over theme", route_network == "Not really", civilization_building == "No", cooperative_game == "Yes, completly", cooperative_difficulty == null )
+		not PytanieGUI()
+	then
+		PytanieGUI pytanie = new PytanieGUI();
+		pytanie.setTresc( "How hard do you want to make it?" );
+		java.util.List listaOpcji = new java.util.ArrayList();
+		listaOpcji.add( "Easy" );
+		listaOpcji.add( "Medium" );
+		listaOpcji.add( "Difficult" );
+		listaOpcji.add( "Very Difficult" );
+		pytanie.setOpcje( listaOpcji );
+		insert( pytanie );
+end
+rule "Mechanics cooperative difficulty answer"
+	when
+		$p : NieStrategia( most_important == "Give me good mechanics over theme", route_network == "Not really", civilization_building == "No", cooperative_game == "Yes, completly", cooperative_difficulty == null )
+		$q : PytanieGUI( wybranaOpcja != null )
+	then
+		modify( $p ) { setCooperative_difficulty( $q.getWybranaOpcja() ) };
+		retract( $q );
+end
+rule "Mechanics rekomendacja Forbidden Island"
+	when
+		NieStrategia( cooperative_difficulty == "Easy" )
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "Forbidden Island" );
+		insert( kom );
+end
+rule "Mechanics rekomendacja Flash Point"
+	when
+		NieStrategia( cooperative_difficulty == "Medium" )
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "Flash Point: Fire Rescue" );
+		insert( kom );
+end
+rule "Mechanics rekomendacja Pandemic"
+	when
+		NieStrategia( cooperative_difficulty == "Difficult" )
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "Pandemic" );
+		insert( kom );
+end
+rule "Mechanics rekomendacja Ghost Stories"
+	when
+		NieStrategia( cooperative_difficulty == "Very Difficult" )
+		not KomunikatGUI()
+	then
+		KomunikatGUI kom = new KomunikatGUI();
+		kom.setTytul( "Wynik" );
+		kom.setTresc( "Ghost Stories" );
+		insert( kom );
+end
+
 rule "Non-Gamers pytanie czy to dzieci"
 	when
 		NieStrategia( most_important == "I'm playing with Non-Gamers", non_gamers_kids == null )
@@ -2213,7 +2969,7 @@ rule "Gra wojenna pytanie o styl solo"
 		not PytanieGUI()
 	then
 		PytanieGUI pytanie = new PytanieGUI();
-		pytanie.setTresc( "What kind of solo wargame are you looking for?" ); //PYTANIE DOPISANE PRZEZ NAS - BRAK NA DIAGRAMIE!
+		pytanie.setTresc( "What kind of solo wargame are you looking for?" ); 
 		java.util.List listaOpcji = new java.util.ArrayList();
 		listaOpcji.add( "Historic Battles" );
 		listaOpcji.add( "Modern Air Support" );
